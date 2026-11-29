@@ -1,3 +1,4 @@
+import { PrioritySafariLinks } from "@/components/priority-safari-links"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -48,6 +49,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
           </div>
         </div>
       </section>
+      <div className="container"><PrioritySafariLinks tours={relatedTours} destination={slug} /></div>
       {relatedTours.length > 0 && <section className="section section-soft"><div className="container"><div className="section-heading"><div><span className="eyebrow">EXPLORE {name.toUpperCase()}</span><h2>{name} Tour Packages</h2><p>Start with one of these itineraries, then ask us to tailor it to your trip.</p></div><Link className="text-link" href={`/tour-packages?country=${encodeURIComponent(name)}`}>All {name} tours <span aria-hidden="true">→</span></Link></div><TourGrid tours={relatedTours} /></div></section>}
       {otherDestinations.length > 0 && <section className="content-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">MORE TO EXPLORE</span><h2>Other East Africa Destinations</h2></div></div><div className="destination-grid">{otherDestinations.map(item => <DestinationCard key={item._id} destination={item} />)}</div></div></section>}
     </main>

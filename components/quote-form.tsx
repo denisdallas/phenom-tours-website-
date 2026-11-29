@@ -1,5 +1,6 @@
 "use client"
 
+import { trackEnquiry } from "@/lib/enquiry-analytics"
 import { useState, type FormEvent } from "react"
 
 const WEB3FORMS_ACCESS_KEY = "e4f7625d-5980-462d-ab14-93a32a40e22d"
@@ -53,7 +54,9 @@ export function QuoteForm({ initialTour = "", initialDestination = "" }: { initi
     } catch {
       setStatus("error")
       setStatusMessage("We could not send your enquiry just now. Please try again or email info@phenomtoursandtravel.com.")
+      return
     }
+    trackEnquiry("generate_lead", "enquiry_form")
   }
 
   const alertStatus = status === "invalid" || status === "error"

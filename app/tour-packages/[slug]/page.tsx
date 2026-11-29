@@ -1,3 +1,5 @@
+import { prioritySafaris } from "@/lib/priority-safaris"
+import { WhatsAppLink } from "@/components/whatsapp-link"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -14,10 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const tour = (await getTours({ requireAvailable: true })).find(item => item.slug === slug)
   if (!tour) return { title: "Safari Tour" }
 
+  const priority = prioritySafaris[tour.slug]
   const image = getSanityImageUrl(tour.featuredImage)
   return {
-    title: tour.seoTitle || tour.title.trim(),
-    description: tour.seoDescription || tour.shortDescription,
+    title: priority?.title || tour.seoTitle || tour.title.trim(),
+    description: priority?.opening || tour.seoDescription || tour.shortDescription,
     alternates: { canonical: `/tour-packages/${encodeURIComponent(slug)}` },
     openGraph: { images: image ? [image] : [] },
   }
@@ -29,6 +32,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
   const tour = tours.find(item => item.slug === slug)
   if (!tour) notFound()
 
+  const priority = prioritySafaris[tour.slug]
+  const opening = priority?.opening || tour.shortDescription
   const related = tours.filter(item => item.slug !== slug && item.country === tour.country).slice(0, 3)
   const image = getSanityImageUrl(tour.featuredImage, 1600)
 
@@ -38,13 +43,19 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
         <div className="container tour-detail-layout">
           <div className="tour-detail-main">
             <span className="eyebrow">{tour.country} SAFARI · {tour.duration}</span>
-            <h1>{tour.title.trim()}</h1>
-            {tour.shortDescription && <p>{tour.shortDescription}</p>}
+            <h1>{priority?.title || tour.title.trim()}</h1>
+            {opening && <p>{opening}</p>}
             <div className="tour-facts">
               <span>{tour.duration}</span>
               <span>{tour.country}</span>
               {tour.destination && <span>{tour.destination}</span>}
             </div>
+            {priority && <div className="itinerary-notes">
+              <span><strong>Pickup:</strong> {priority.pickup}</span>
+              <span><strong>Accommodation:</strong> {priority.accommodation}</span>
+              <span><strong>Permits:</strong> {priority.permits}</span>
+              {tour.itinerary?.length ? <a className="text-link" href="#day-by-day-itinerary">Jump to the day-by-day itinerary</a> : null}
+            </div>}
             {image && <img src={image} alt={tour.featuredImage?.alt || tour.title.trim()} />}
           </div>
           <aside className="tour-aside">
@@ -52,7 +63,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
             {tour.price ? <><strong>{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</strong><p>Request a written quote to confirm the rate for your dates and group size, room-sharing arrangements, and any single-room supplement.</p></> : <p>Tailor-made pricing for your travel dates and group size.</p>}
             <p>Contact us to check availability, permits and accommodation options.</p>
             <Link className="button button-orange" href={`/contact?tour=${encodeURIComponent(tour.title.trim())}`}>Request a quote</Link>
-            <Link className="text-link" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp our team</Link>
+            <WhatsAppLink className="text-link" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp our team</WhatsAppLink>
           </aside>
         </div>
       </section>
@@ -60,7 +71,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
       <div className="container">
         <section className="detail-block"><h2>About this safari</h2><PortableBody value={tour.fullDescription} /></section>
         {tour.highlights?.length ? <section className="detail-block"><h2>Safari highlights</h2><ul>{tour.highlights.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul></section> : null}
-        {tour.itinerary?.length ? <section className="detail-block"><h2>Day-by-day itinerary</h2>{tour.itinerary.map((item, index) => <article className="itinerary-item" key={`${index}-${item.title}`}>
+        {tour.itinerary?.length ? <section className="detail-block" id="day-by-day-itinerary"><h2>Day-by-day itinerary</h2>{tour.itinerary.map((item, index) => <article className="itinerary-item" key={`${index}-${item.title}`}>
           <h3>Day {item.dayNumber || index + 1}{item.title ? ` — ${item.title}` : ""}</h3>
           {item.description?.split("\n\n").map((paragraph, paragraphIndex) => <p key={`${paragraphIndex}-${paragraph}`}>{paragraph}</p>)}
           {item.activities?.length ? <ul>{item.activities.map((activity, activityIndex) => <li key={`${activityIndex}-${activity}`}>{activity}</li>)}</ul> : null}

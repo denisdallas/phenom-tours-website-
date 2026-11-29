@@ -1,5 +1,7 @@
+import { analyticsId } from "@/lib/enquiry-analytics"
+
 const tagManagerId = "GTM-KVK8CGDV"
-const analyticsId = "G-313EXGKDTC"
+
 
 export function TrackingHead() {
   if (process.env.NODE_ENV !== "production") return null
