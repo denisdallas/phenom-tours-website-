@@ -5,5 +5,6 @@ import galleryItem from "./galleryItem";
 import service from "./service";
 import testimonial from "./testimonial";
 import siteSettings from "./siteSettings";
+import author from "./author";
 
-export const schemaTypes = [tour, post, destination, galleryItem, service, testimonial, siteSettings];
+export const schemaTypes = [tour, post, author, destination, galleryItem, service, testimonial, siteSettings];
