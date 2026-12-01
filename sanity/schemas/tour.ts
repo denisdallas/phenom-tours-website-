@@ -1,29 +1,25 @@
-import {defineType, defineField} from "sanity";
-
-export default defineType({
-  name: "tour", title: "Tour Package", type: "document",
-  fields: [
-    defineField({name:"title",title:"Title",type:"string",validation:r=>r.required()}),
-    defineField({name:"slug",title:"Slug",type:"slug",options:{source:"title"},validation:r=>r.required()}),
-    defineField({name:"country",title:"Country",type:"string"}),
-    defineField({name:"destination",title:"Destination",type:"string"}),
-    defineField({name:"duration",title:"Duration",type:"string"}),
-    defineField({name:"price",title:"Price",type:"number"}),
-    defineField({name:"priceDescription",title:"Price Description",type:"string"}),
-    defineField({name:"shortDescription",title:"Short Description",type:"text"}),
-    defineField({name:"fullDescription",title:"Full Description",type:"array",of:[{type:"block"}]}),
-    defineField({name:"highlights",title:"Highlights",type:"array",of:[{type:"string"}]}),
-    defineField({name:"inclusions",title:"Inclusions",type:"array",of:[{type:"string"}]}),
-    defineField({name:"exclusions",title:"Exclusions",type:"array",of:[{type:"string"}]}),
-    defineField({name:"itinerary",title:"Itinerary",type:"array",of:[{type:"object",fields:[
-      {name:"dayNumber",title:"Day Number",type:"number"},{name:"title",title:"Title",type:"string"},
-      {name:"description",title:"Description",type:"text"},{name:"activities",title:"Activities",type:"array",of:[{type:"string"}]},
-      {name:"accommodation",title:"Accommodation",type:"string"},{name:"meals",title:"Meals",type:"string"}
-    ]}]}),
-    defineField({name:"featuredImage",title:"Featured Image",type:"image",options:{hotspot:true}}),
-    defineField({name:"featured",title:"Featured",type:"boolean",initialValue:false}),
-    defineField({name:"published",title:"Published",type:"boolean",initialValue:true}),
-    defineField({name:"seoTitle",title:"SEO Title",type:"string"}),
-    defineField({name:"seoDescription",title:"SEO Description",type:"text"})
-  ]
-});
+import {defineType, defineField, defineArrayMember} from "sanity";
+export default defineType({name:"tour",title:"Tours",type:"document",fields:[
+ defineField({name:"title",title:"Title",type:"string",validation:r=>r.required()}),
+ defineField({name:"slug",title:"Slug",type:"slug",options:{source:"title"},validation:r=>r.required()}),
+ defineField({name:"country",title:"Country",type:"string",options:{list:["Uganda","Kenya","Rwanda","Tanzania"]}}),
+ defineField({name:"destination",title:"Destination",type:"string"}),
+ defineField({name:"shortDescription",title:"Short description",type:"text"}),
+ defineField({name:"fullDescription",title:"Full description",type:"array",of:[defineArrayMember({type:"block"})]}),
+ defineField({name:"featuredImage",title:"Featured image",type:"image",options:{hotspot:true}}),
+ defineField({name:"gallery",title:"Gallery",type:"array",of:[defineArrayMember({type:"image",options:{hotspot:true}})]}),
+ defineField({name:"price",title:"Price",type:"number"}),
+ defineField({name:"priceDescription",title:"Price description",type:"string"}),
+ defineField({name:"duration",title:"Duration",type:"string"}),
+ defineField({name:"category",title:"Tour category/type",type:"string"}),
+ defineField({name:"highlights",title:"Highlights",type:"array",of:[defineArrayMember({type:"string"})]}),
+ defineField({name:"inclusions",title:"Inclusions",type:"array",of:[defineArrayMember({type:"string"})]}),
+ defineField({name:"exclusions",title:"Exclusions",type:"array",of:[defineArrayMember({type:"string"})]}),
+ defineField({name:"itinerary",title:"Structured itinerary",type:"array",of:[defineArrayMember({type:"itineraryDay"})]}),
+ defineField({name:"relatedTours",title:"Related tours",type:"array",of:[defineArrayMember({type:"reference",to:[{type:"tour"}]})]}),
+ defineField({name:"featured",title:"Featured on homepage",type:"boolean",initialValue:false}),
+ defineField({name:"published",title:"Published",type:"boolean",initialValue:false}),
+ defineField({name:"seoTitle",title:"SEO title",type:"string"}),
+ defineField({name:"seoDescription",title:"SEO description",type:"text",rows:3}),
+ defineField({name:"seoImage",title:"SEO image",type:"image"})
+]});
