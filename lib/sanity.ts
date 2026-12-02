@@ -4,7 +4,7 @@ const sanity = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "r5l7hs53",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: "2024-01-01",
-  useCdn: false,
+  useCdn: true,
   perspective: "published",
 })
 
@@ -77,7 +77,7 @@ type ContentOptions = { requireAvailable?: boolean }
 
 export async function getTours({ requireAvailable = false }: ContentOptions = {}): Promise<Tour[]> {
   try {
-    return await query<Tour[]>(`*[_type == "tour" && defined(slug.current)] | order(featured desc, _createdAt desc) {
+    return await query<Tour[]>(`*[_type == "tour" && published == true && defined(slug.current)] | order(featured desc, _createdAt desc) {
       _id, title, "slug": slug.current, country, destination, duration, price, priceDescription,
       shortDescription, fullDescription, highlights, inclusions, exclusions, itinerary,
       featured, seoTitle, seoDescription, "featuredImage": {"url": featuredImage.asset->url, "alt": title}
@@ -102,7 +102,7 @@ export async function getPosts({ requireAvailable = false }: ContentOptions = {}
 
 export async function getDestinations({ requireAvailable = false }: ContentOptions = {}): Promise<Destination[]> {
   try {
-    return await query<Destination[]>(`*[_type == "destination"] | order(country asc) {
+    return await query<Destination[]>(`*[_type == "destination" && published != false] | order(country asc) {
       _id, name, country, description, "slug": slug.current, "featuredImage": {"url": featuredImage.asset->url, "alt": name}
     }`)
   } catch (error) {
@@ -123,7 +123,7 @@ export async function getGallery(): Promise<GalleryItem[]> {
 
 export async function getServices(): Promise<Service[]> {
   try {
-    return await query<Service[]>(`*[_type == "service"] | order(_createdAt asc) {_id, title, description, icon}`)
+    return await query<Service[]>(`*[_type == "service" && published != false] | order(_createdAt asc) {_id, title, description, icon}`)
   } catch {
     return []
   }
@@ -131,7 +131,7 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getTestimonials(): Promise<Testimonial[]> {
   try {
-    return await query<Testimonial[]>(`*[_type == "testimonial"] | order(_createdAt desc) {_id, customerName, text, rating, location}`)
+    return await query<Testimonial[]>(`*[_type == "testimonial" && published == true] | order(_createdAt desc) {_id, customerName, text, rating, location}`)
   } catch {
     return []
   }
