@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { DestinationCard, PageIntro, TourGrid } from "@/components/content"
-import { getDestinationSlug, getDestinations, getSanityImageUrl, getTours } from "@/lib/sanity"
+import { getDestinationSlug, getDestinations, getSanityImageUrl, getTours, type Tour } from "@/lib/sanity"
 
 export async function generateStaticParams() {
   const destinations = await getDestinations({ requireAvailable: true })
@@ -30,7 +30,10 @@ export default async function DestinationDetailPage({ params }: { params: Promis
   if (!destination) notFound()
 
   const name = destination.country.trim()
-  const relatedTours = tours.filter(tour => tour.country.trim().toLowerCase() === name.toLowerCase())
+  const selectedTours = (destination.relatedTours ?? []).filter((tour): tour is Tour => tour !== null)
+  const relatedTours = destination.hasCuratedTours
+    ? selectedTours
+    : tours.filter(tour => tour.country.trim().toLowerCase() === name.toLowerCase())
   const otherDestinations = destinations.filter(item => getDestinationSlug(item) !== slug)
   const image = getSanityImageUrl(destination.featuredImage, 1800)
 

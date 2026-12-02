@@ -26,6 +26,7 @@ export type Tour = {
   itinerary?: Array<{ dayNumber?: number; title?: string; description?: string; activities?: string[]; accommodation?: string; meals?: string }>
   featuredImage?: ImageAsset
   featured?: boolean
+  order?: number
   seoTitle?: string
   seoDescription?: string
 }
@@ -46,9 +47,12 @@ export type Destination = {
   _id: string
   name: string
   country: string
+  order?: number
   description?: string
   featuredImage?: ImageAsset
   slug?: string
+  hasCuratedTours?: boolean
+  relatedTours?: Array<Tour | null>
 }
 export type GalleryItem = { _id: string; title: string; country?: string; image?: ImageAsset }
 export type Service = { _id: string; title: string; description?: string; icon?: string }
@@ -77,10 +81,10 @@ type ContentOptions = { requireAvailable?: boolean }
 
 export async function getTours({ requireAvailable = false }: ContentOptions = {}): Promise<Tour[]> {
   try {
-    return await query<Tour[]>(`*[_type == "tour" && defined(slug.current)] | order(featured desc, _createdAt desc) {
+    return await query<Tour[]>(`*[_type == "tour" && defined(slug.current)] | order(coalesce(order, 9999) asc, featured desc, _createdAt desc) {
       _id, title, "slug": slug.current, country, destination, duration, price, priceDescription,
       shortDescription, fullDescription, highlights, inclusions, exclusions, itinerary,
-      featured, seoTitle, seoDescription, "featuredImage": {"url": featuredImage.asset->url, "alt": title}
+      featured, order, seoTitle, seoDescription, "featuredImage": {"url": featuredImage.asset->url, "alt": title}
     }`)
   } catch (error) {
     if (requireAvailable) throw error
@@ -102,8 +106,14 @@ export async function getPosts({ requireAvailable = false }: ContentOptions = {}
 
 export async function getDestinations({ requireAvailable = false }: ContentOptions = {}): Promise<Destination[]> {
   try {
-    return await query<Destination[]>(`*[_type == "destination"] | order(country asc) {
-      _id, name, country, description, "slug": slug.current, "featuredImage": {"url": featuredImage.asset->url, "alt": name}
+    return await query<Destination[]>(`*[_type == "destination"] | order(coalesce(order, 9999) asc, country asc) {
+      _id, name, country, order, description, "slug": slug.current,
+      "featuredImage": {"url": featuredImage.asset->url, "alt": name},
+      "hasCuratedTours": defined(relatedTours),
+      "relatedTours": relatedTours[]->{
+        _id, title, "slug": slug.current, country, destination, duration, price, priceDescription,
+        shortDescription, featured, "featuredImage": {"url": featuredImage.asset->url, "alt": title}
+      }
     }`)
   } catch (error) {
     if (requireAvailable) throw error
