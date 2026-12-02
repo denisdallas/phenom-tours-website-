@@ -18,7 +18,6 @@ export default defineType({name:"tour",title:"Tours",type:"document",fields:[
  defineField({name:"itinerary",title:"Structured itinerary",type:"array",of:[defineArrayMember({type:"itineraryDay"})]}),
  defineField({name:"relatedTours",title:"Related tours",type:"array",of:[defineArrayMember({type:"reference",to:[{type:"tour"}]})]}),
  defineField({name:"featured",title:"Featured on homepage",type:"boolean",initialValue:false}),
- defineField({name:"published",title:"Published",type:"boolean",initialValue:false}),
  defineField({name:"seoTitle",title:"SEO title",type:"string"}),
  defineField({name:"seoDescription",title:"SEO description",type:"text",rows:3}),
  defineField({name:"seoImage",title:"SEO image",type:"image"})
