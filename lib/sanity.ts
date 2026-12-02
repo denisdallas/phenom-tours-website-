@@ -51,7 +51,6 @@ export type Destination = {
   description?: string
   featuredImage?: ImageAsset
   slug?: string
-  hasCuratedTours?: boolean
   relatedTours?: Array<Tour | null>
 }
 export type GalleryItem = { _id: string; title: string; country?: string; image?: ImageAsset }
@@ -109,7 +108,6 @@ export async function getDestinations({ requireAvailable = false }: ContentOptio
     return await query<Destination[]>(`*[_type == "destination"] | order(coalesce(order, 9999) asc, country asc) {
       _id, name, country, order, description, "slug": slug.current,
       "featuredImage": {"url": featuredImage.asset->url, "alt": name},
-      "hasCuratedTours": defined(relatedTours),
       "relatedTours": relatedTours[]->{
         _id, title, "slug": slug.current, country, destination, duration, price, priceDescription,
         shortDescription, featured, "featuredImage": {"url": featuredImage.asset->url, "alt": title}
