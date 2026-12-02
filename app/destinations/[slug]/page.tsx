@@ -31,7 +31,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
 
   const name = destination.country.trim()
   const selectedTours = (destination.relatedTours ?? []).filter((tour): tour is Tour => tour !== null)
-  const relatedTours = destination.hasCuratedTours
+  const relatedTours = selectedTours.length > 0
     ? selectedTours
     : tours.filter(tour => tour.country.trim().toLowerCase() === name.toLowerCase())
   const otherDestinations = destinations.filter(item => getDestinationSlug(item) !== slug)
