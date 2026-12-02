@@ -9,7 +9,6 @@ export default defineType({name:"post",title:"Blog",type:"document",fields:[
  defineField({name:"category",title:"Category",type:"string"}),
  defineField({name:"tags",title:"Tags",type:"array",of:[defineArrayMember({type:"string"})]}),
  defineField({name:"publishedAt",title:"Publication date",type:"datetime"}),
- defineField({name:"published",title:"Published",type:"boolean",initialValue:false}),
  defineField({name:"seoTitle",title:"SEO title",type:"string"}),
  defineField({name:"seoDescription",title:"SEO description",type:"text",rows:3}),
  defineField({name:"seoImage",title:"SEO image",type:"image"})

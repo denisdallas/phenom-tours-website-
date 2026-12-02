@@ -5,5 +5,4 @@ export default defineType({name:"testimonial",title:"Testimonials",type:"documen
  defineField({name:"location",title:"Location / country",type:"string"}),
  defineField({name:"image",title:"Image",type:"image"}),
  defineField({name:"rating",title:"Rating",type:"number",validation:r=>r.min(1).max(5)}),
- defineField({name:"published",title:"Published",type:"boolean",initialValue:false})
 ]});
