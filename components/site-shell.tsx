@@ -48,8 +48,18 @@ export function SiteHeader() {
   return (
     <header className="site-header" onKeyDown={event => {
       if (event.key === "Escape") {
+        const header = event.currentTarget
+        const focusedMenuToggle = (event.target as HTMLElement).closest(".nav-item")?.querySelector<HTMLButtonElement>(".nav-dropdown-toggle")
+        const mobileToggle = header.querySelector<HTMLButtonElement>(".menu-toggle")
+        const firstNavLink = header.querySelector<HTMLAnchorElement>(".main-nav > .nav-item > .nav-item-heading > a")
         closeMenus()
-        event.currentTarget.querySelector<HTMLButtonElement>(".menu-toggle")?.focus()
+        if (focusedMenuToggle && window.matchMedia("(min-width: 1101px)").matches) {
+          focusedMenuToggle.focus()
+        } else if (mobileToggle && window.matchMedia("(max-width: 1100px)").matches) {
+          mobileToggle.focus()
+        } else {
+          firstNavLink?.focus()
+        }
       }
     }}>
       <Link href="/" className="brand" aria-label="Phenom Tours & Travel home" onClick={closeMenus}>
