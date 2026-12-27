@@ -29,9 +29,26 @@ const links: NavigationItem[] = [
       { label: "Request a tailor-made safari", href: "/contact", description: "Plan around your interests" },
     ],
   },
-  { label: "Services", href: "/services" },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "All services", href: "/services", description: "How we plan your journey" },
+      { label: "Safari packages", href: "/tour-packages", description: "Explore our planned journeys" },
+      { label: "Tailor-made safari", href: "/contact", description: "Shape a trip around your interests" },
+      { label: "Destinations", href: "/destinations", description: "Discover East Africa" },
+    ],
+  },
   { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
+  {
+    label: "Blog",
+    href: "/blog",
+    children: [
+      { label: "Travel journal", href: "/blog", description: "Stories, ideas and travel advice" },
+      { label: "Safari packages", href: "/tour-packages", description: "Find a journey to inspire you" },
+      { label: "Destinations", href: "/destinations", description: "Explore the region" },
+    ],
+  },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ]
