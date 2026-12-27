@@ -2,7 +2,7 @@ import Head from "next/head"
 import type { InferGetStaticPropsType } from "next"
 import { siteMetadata, siteViewport } from "@/lib/site-metadata"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, PawPrint, Binoculars, Mountain, Trees, MapPin, Clock3 } from "lucide-react"
 import { getDestinations, getGallery, getPosts, getServices, getSiteSettings, getTours, getSanityImageUrl } from "@/lib/sanity"
 import { GOOGLE_PROFILE_URL, TRIPADVISOR_LISTING_URL } from "@/lib/review-links"
 import { ServiceCards, specialties } from "@/components/service-cards"
@@ -72,52 +72,68 @@ export default function HomePage({ selectedTours, destinations, services, posts,
       <meta name="twitter:title" content={siteMetadata.twitter.title} />
       <meta name="twitter:description" content={siteMetadata.twitter.description} />
     </Head>
-    <main>
-    <section className="hero" aria-label="Uganda safari experiences">
-      <HeroMedia customVideo={customVideo ?? undefined} customPoster={customPoster ?? undefined} />
-      <div className="hero-shade" />
-      <div className="hero-content"><span className="hero-kicker">UGANDA · KENYA · RWANDA · TANZANIA</span>
-        <h1>Uganda Birding, Primate, Wildlife &amp; Community Safaris</h1>
-        <p>Discover East Africa through personalised budget, midrange and luxury journeys with Phenom Tours and Travel.</p>
-        <div className="hero-actions"><Link className="button button-orange" href="/tour-packages">Explore Safaris</Link><Link className="button button-outline" href="/contact">Request a Quote</Link></div>
-      </div><a className="hero-scroll" href="#why-phenom" aria-label="Scroll to discover">↓</a>
-    </section>
+    <main className="home-redesign">
+      <section className="hero" aria-label="Private Uganda and East African safaris">
+        <HeroMedia customVideo={undefined} customPoster={customPoster ?? undefined} />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <h1>Discover Uganda &amp; East Africa<br /><em>on a Private African Safari</em></h1>
+          <p>Track mountain gorillas, encounter incredible wildlife<br className="desktop-break" /> and experience the beauty of East Africa.</p>
+          <div className="hero-actions">
+            <Link className="button button-green" href="/tour-packages">Explore Safari Packages <ArrowRight size={16} /></Link>
+            <Link className="button button-outline-dark" href="/contact">Get a Free Safari Quote</Link>
+          </div>
+        </div>
+        <a className="hero-scroll" href="#home-experiences"><span className="scroll-mouse" />Scroll to explore</a>
+      </section>
 
-    <section id="why-phenom" className="section section-white"><div className="container why-layout"><div className="why-copy"><span className="eyebrow">A JOURNEY THAT FEELS LIKE YOURS</span><h2>Why Choose Phenom Tours &amp; Travel?</h2><p>We create authentic East African experiences with thoughtful planning, local knowledge, and a focus on meaningful travel.</p><p>Our team of expert guides, local partnerships, and personalized service ensure every moment of your journey is extraordinary. From mountain gorilla trekking to wildlife safaris, we handle every detail with care.</p><Link className="text-link" href="/about">Discover our story <ArrowRight size={16} /></Link></div>
-      <div className="feature-grid">{specialties.map(({ icon: Icon, title, body }) => <article className="feature" key={title}><span className="feature-icon"><Icon size={23} /></span><h3>{title}</h3><p>{body}</p></article>)}</div></div>
-      <div className="container stats-row"><div><strong>4</strong><span>Countries to explore</span></div><div><strong>41+</strong><span>Thoughtfully planned tours</span></div><div><strong>Personal</strong><span>Local expertise</span></div><div><strong>Tailored</strong><span>Flexible planning</span></div></div>
-    </section>
+      <section id="home-experiences" className="experience-strip" aria-label="Safari experiences">
+        <div><PawPrint /><span>Gorilla Trekking</span></div>
+        <div><Trees /><span>Wildlife Safaris</span></div>
+        <div><Binoculars /><span>Birding Adventures</span></div>
+        <div><Mountain /><span>East Africa Destinations</span></div>
+      </section>
 
-    <section id="destinations" className="section section-soft"><div className="container"><div className="section-heading"><div><span className="eyebrow">EXPLORE EAST AFRICA</span><h2>Explore Our Destinations</h2><p>Discover the best of East Africa with expertly curated tours across Uganda, Kenya, Rwanda, and Tanzania.</p></div><Link className="text-link" href="/destinations">All destinations <ArrowRight size={16} /></Link></div>
-      <div className="destination-grid">{destinations.map(destination => <DestinationCard key={destination._id} destination={destination} />)}</div></div></section>
+      <section className="home-destinations section">
+        <div className="home-destination-intro">
+          <span className="eyebrow">EXPLORE DESTINATIONS</span>
+          <h2>Discover the<br />Pearl of Africa</h2>
+          <p>From lush forests to vast savannahs, explore Uganda and beyond.</p>
+          <Link className="button button-outline-light" href="/destinations">Explore Destinations <ArrowRight size={15} /></Link>
+        </div>
+        <div className="home-destination-grid">
+          {destinations.slice(0,4).map(destination => <DestinationCard key={destination._id} destination={destination} />)}
+        </div>
+      </section>
 
-    <section className="section section-white"><div className="container"><div className="section-heading"><div><span className="eyebrow">TRAVEL YOUR WAY</span><h2>Featured Safari Packages</h2><p>Choose a starting point, then let us shape the details around your travel style.</p></div><Link className="text-link" href="/tour-packages">View all packages <ArrowRight size={16} /></Link></div><TourGrid tours={selectedTours} /></div></section>
+      <section className="home-packages section">
+        <div className="home-centered-heading">
+          <span className="eyebrow">FEATURED PACKAGES</span>
+          <h2>Find Your Next Adventure</h2>
+        </div>
+        <TourGrid tours={selectedTours.slice(0,3)} />
+        <div className="home-center-action"><Link className="button button-outline-light" href="/tour-packages">View All Packages <ArrowRight size={15} /></Link></div>
+      </section>
 
-    <section className="section section-green" id="services"><div className="container"><div className="section-heading section-heading-light"><div><span className="eyebrow">PERSONAL SERVICE, THOUGHTFUL DETAIL</span><h2>Explore Your Way</h2><p>From the first idea to the last transfer, we help you make the most of East Africa.</p></div></div><ServiceCards services={services} /><Link className="service-directory-link" href="/services">Explore our services <ArrowRight size={16} aria-hidden="true" /></Link></div></section>
+      <section className="home-why">
+        {gallery[0]?.image?.url && <div className="home-why-image"><img src={getSanityImageUrl(gallery[0].image,1000)} alt={gallery[0].image.alt || "A moment from a Phenom safari"} loading="lazy" /></div>}
+        <div className="home-why-copy">
+          <span className="eyebrow">WHY PHENOM</span>
+          <h2>The People Behind the Journey</h2>
+          <p>Local knowledge, professional guides and personal service for an unforgettable safari.</p>
+          <Link className="home-text-link" href="/about">Learn More <ArrowRight size={15} /></Link>
+        </div>
+      </section>
 
-    <section id="reviews" className="section section-white"><div className="container">
-      <div className="section-heading"><div><span className="eyebrow">REVIEWS FROM OUR GUESTS</span><h2>Read travellers’ reviews</h2><p>Open our official review profiles to read the latest feedback. New reviews appear there as the platforms publish them.</p></div></div>
-      <div className="review-grid review-source-grid">
-        <article className="review-card review-source-card">
-          <span className="eyebrow">GOOGLE BUSINESS PROFILE</span>
-          <h3>Google reviews</h3>
-          <p>Read guest ratings and reviews on Google Maps.</p>
-          <a className="review-source-link" href={GOOGLE_PROFILE_URL} target="_blank" rel="noreferrer">Read Google reviews <ArrowRight size={16} aria-hidden="true" /></a>
-        </article>
-        <article className="review-card review-source-card">
-          <span className="eyebrow">TRIPADVISOR</span>
-          <h3>Tripadvisor traveller reviews</h3>
-          <p>Read current traveller feedback on Tripadvisor.</p>
-          <a className="review-source-link" href={TRIPADVISOR_LISTING_URL} target="_blank" rel="noreferrer">Read Tripadvisor reviews <ArrowRight size={16} aria-hidden="true" /></a>
-        </article>
-      </div>
-    </div></section>
+      <section className="home-guest-trust">
+        <span className="eyebrow">TRAVELLER CONFIDENCE</span>
+        <p>Thoughtfully planned journeys, guided by local knowledge.</p>
+        <div><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noreferrer">Read Google Reviews <ArrowRight size={14} /></a><a href={TRIPADVISOR_LISTING_URL} target="_blank" rel="noreferrer">Read Tripadvisor Reviews <ArrowRight size={14} /></a></div>
+      </section>
 
-    {posts.length > 0 && <section className="section section-soft"><div className="container"><div className="section-heading"><div><span className="eyebrow">FIELD NOTES &amp; INSPIRATION</span><h2>From Our Travel Journal</h2><p>Practical tips and stories to help you plan a more rewarding East African safari.</p></div><Link className="text-link" href="/blog">Read the journal <ArrowRight size={16} /></Link></div><div className="post-grid">{posts.map(post => <PostCard key={post._id} post={post} />)}</div></div></section>}
-
-    {gallery.length > 0 && <section className="section section-soft"><div className="container"><div className="section-heading"><div><span className="eyebrow">MOMENTS FROM THE JOURNEY</span><h2>See East Africa Through Our Lens</h2><p>Wildlife, landscapes and the people who make each journey memorable.</p></div><Link className="text-link" href="/gallery">Explore the gallery <ArrowRight size={16} /></Link></div><div className="gallery-grid">{gallery.map(item => <figure className="gallery-item" key={item._id}><Link href="/gallery" aria-label={`See more photos: ${item.title}`}><img src={getSanityImageUrl(item.image, 900)} alt={item.image?.alt || item.title} loading="lazy" /><figcaption><span>{item.country}</span><strong>{item.title}</strong></figcaption></Link></figure>)}</div></div></section>}
-
-    <section className="closing-cta"><div className="container closing-inner"><div><span className="eyebrow">LET’S PLAN YOUR SAFARI</span><h2>Your East African journey starts here.</h2><p>Tell us what inspires you. We’ll help make a thoughtful, personal itinerary.</p></div><Link className="button button-orange" href="/contact">Use the enquiry form <ArrowRight size={17} /></Link></div></section>
+      <section className="home-final-cta">
+        <div><h2>Ready to Plan Your Safari?</h2><p>Let us help you create the perfect East African adventure.</p><Link className="button button-orange" href="/contact">Send Enquiry <ArrowRight size={16} /></Link></div>
+      </section>
     </main>
   </>
 }
