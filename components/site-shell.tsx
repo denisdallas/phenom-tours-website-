@@ -5,7 +5,9 @@ import Link from "next/link"
 import { useState } from "react"
 import { Menu, MessageCircle, X, Music2 } from "lucide-react"
 
-const links = [
+type NavigationItem = { label: string; href: string; children?: { label: string; href: string; description?: string }[] }
+
+const links: NavigationItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Destinations",
@@ -64,7 +66,7 @@ export function SiteHeader() {
             onMouseEnter={() => { if (item.children && window.matchMedia("(min-width: 1101px)").matches) setActiveMenu(item.label) }}>
             <div className="nav-item-heading">
               <Link href={item.href} onClick={closeMenus}>{item.label}</Link>
-              {item.children && <button className="nav-dropdown-toggle" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMenu === item.label || open} onClick={() => setActiveMenu(activeMenu === item.label ? null : item.label)}><span aria-hidden="true">⌄</span></button>}
+              {item.children && <button className="nav-dropdown-toggle" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMenu === item.label} onClick={() => setActiveMenu(activeMenu === item.label ? null : item.label)}><span aria-hidden="true">⌄</span></button>}
             </div>
             {item.children && <div className={`nav-dropdown${activeMenu === item.label ? " is-visible" : ""}`} aria-label={`${item.label} submenu`}>
               {item.children.map(child => <Link key={child.href + child.label} href={child.href} onClick={closeMenus}>
