@@ -16,13 +16,13 @@ export default function AboutPage() {
       />
       <section className="content-section">
         <div className="container about-content">
-          <section>
+          <section id="our-story">
             <span className="eyebrow">OUR STORY</span>
             <h2>Locally planned journeys across East Africa</h2>
             <p>From our base in Uganda, we help travellers plan safaris across Uganda, Kenya, Rwanda and Tanzania. Start with the experiences that interest you, such as gorilla trekking, chimpanzee tracking, birding, wildlife viewing or community visits, and we can shape an itinerary around your travel dates, pace and comfort.</p>
             <p>We believe the best trips are shaped around the people taking them: their interests, group size, budget and curiosity. Our team works with local guides and partners to bring context to the places you visit, from forests and wetlands to savannah parks and lakeside communities.</p>
           </section>
-          <section>
+          <section id="how-we-plan">
             <h2>How we plan your safari</h2>
             <h3>Start with your interests</h3>
             <p>Tell us what you want to see and how you like to travel. We tailor each safari to your dates, budget, preferred accommodation and the moments you hope to experience.</p>
@@ -31,7 +31,7 @@ export default function AboutPage() {
             <h3>Travel with local context</h3>
             <p>Our guides and local partners share context about the places you visit and the communities that make each journey meaningful.</p>
           </section>
-          <section>
+          <section id="our-promise">
             <h2>Our promise</h2>
             <p>We aim to make every journey enriching for our guests and respectful of the communities, wildlife and landscapes that make East Africa so special.</p>
             <p>Explore our <Link className="text-link" href="/destinations">East African destinations</Link> or browse <Link className="text-link" href="/tour-packages">safari packages</Link> to find a starting point for your trip.</p>
