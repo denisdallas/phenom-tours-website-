@@ -39,7 +39,15 @@ const links: NavigationItem[] = [
       { label: "Destinations", href: "/destinations", description: "Discover East Africa" },
     ],
   },
-  { label: "Gallery", href: "/gallery" },
+  {
+    label: "Gallery",
+    href: "/gallery",
+    children: [
+      { label: "Photo gallery", href: "/gallery#safari-gallery", description: "Moments from across East Africa" },
+      { label: "Destinations", href: "/destinations", description: "Explore the places behind the photos" },
+      { label: "Safari packages", href: "/tour-packages", description: "Turn inspiration into a journey" },
+    ],
+  },
   {
     label: "Blog",
     href: "/blog",
@@ -49,7 +57,15 @@ const links: NavigationItem[] = [
       { label: "Destinations", href: "/destinations", description: "Explore the region" },
     ],
   },
-  { label: "About", href: "/about" },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: "Our story", href: "/about#our-story", description: "Get to know Phenom Tours" },
+      { label: "How we plan", href: "/about#how-we-plan", description: "See how your safari comes together" },
+      { label: "Our promise", href: "/about#our-promise", description: "The care behind every journey" },
+    ],
+  },
   { label: "Contact", href: "/contact" },
 ]
 
