@@ -9,63 +9,32 @@ type NavigationItem = { label: string; href: string; children?: { label: string;
 
 const links: NavigationItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Destinations",
-    href: "/destinations",
-    children: [
-      { label: "All destinations", href: "/destinations", description: "Explore East Africa" },
-      { label: "Uganda", href: "/destinations/uganda", description: "Gorillas, wildlife and birding" },
-      { label: "Kenya", href: "/destinations/kenya", description: "Wildlife and open savannahs" },
-      { label: "Rwanda", href: "/destinations/rwanda", description: "Primate encounters and culture" },
-      { label: "Tanzania", href: "/destinations/tanzania", description: "Iconic wildlife landscapes" },
-    ],
-  },
-  {
-    label: "Packages",
-    href: "/tour-packages",
-    children: [
-      { label: "All safari packages", href: "/tour-packages", description: "Browse our journeys" },
-      { label: "Search tours", href: "/search", description: "Find a trip that fits" },
-      { label: "Request a tailor-made safari", href: "/contact", description: "Plan around your interests" },
-    ],
-  },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "All services", href: "/services#services-overview", description: "How we plan your journey" },
-      { label: "Safari packages", href: "/tour-packages", description: "Explore our planned journeys" },
-      { label: "Tailor-made safari", href: "/contact", description: "Shape a trip around your interests" },
-      { label: "Destinations", href: "/destinations", description: "Discover East Africa" },
-    ],
-  },
-  {
-    label: "Gallery",
-    href: "/gallery",
-    children: [
-      { label: "Photo gallery", href: "/gallery#safari-gallery", description: "Moments from across East Africa" },
-      { label: "Destinations", href: "/destinations", description: "Explore the places behind the photos" },
-      { label: "Safari packages", href: "/tour-packages", description: "Turn inspiration into a journey" },
-    ],
-  },
-  {
-    label: "Blog",
-    href: "/blog",
-    children: [
-      { label: "Travel journal", href: "/blog#latest-stories", description: "Stories, ideas and travel advice" },
-      { label: "Safari packages", href: "/tour-packages", description: "Find a journey to inspire you" },
-      { label: "Destinations", href: "/destinations", description: "Explore the region" },
-    ],
-  },
-  {
-    label: "About",
-    href: "/about",
-    children: [
-      { label: "Our story", href: "/about#our-story", description: "Get to know Phenom Tours" },
-      { label: "How we plan", href: "/about#how-we-plan", description: "See how your safari comes together" },
-      { label: "Our promise", href: "/about#our-promise", description: "The care behind every journey" },
-    ],
-  },
+  { label: "Destinations", href: "/destinations", children: [
+    { label: "Uganda", href: "/destinations/uganda", description: "Gorillas, wildlife and birding" },
+    { label: "Rwanda", href: "/destinations/rwanda", description: "Primate encounters and culture" },
+    { label: "Kenya", href: "/destinations/kenya", description: "Wildlife and open savannahs" },
+    { label: "Tanzania", href: "/destinations/tanzania", description: "Iconic wildlife landscapes" },
+  ]},
+  { label: "Experiences", href: "/services", children: [
+    { label: "Gorilla trekking", href: "/services", description: "Meet mountain gorillas" },
+    { label: "Chimpanzee tracking", href: "/services", description: "Explore forest habitats" },
+    { label: "Wildlife safaris", href: "/services", description: "Game drives and boat trips" },
+    { label: "Birding adventures", href: "/services", description: "Discover East Africa's birdlife" },
+    { label: "Community experiences", href: "/services", description: "Connect with local culture" },
+  ]},
+  { label: "Safari Packages", href: "/tour-packages", children: [
+    { label: "All safari packages", href: "/tour-packages", description: "Browse every journey" },
+    { label: "7-day Uganda safari", href: "/tour-packages/7-days-budget-uganda-safari-gorillas-chimpanzees-and-wildlife", description: "Gorillas, chimps and wildlife" },
+    { label: "Search tours", href: "/search", description: "Filter by country and duration" },
+    { label: "Tailor-made safari", href: "/contact", description: "Build a private itinerary" },
+  ]},
+  { label: "About", href: "/about", children: [
+    { label: "Our story", href: "/about#our-story" },
+    { label: "Our team", href: "/about#how-we-plan" },
+    { label: "Our promise", href: "/about#our-promise" },
+  ]},
+  { label: "Gallery", href: "/gallery" },
+  { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ]
 
@@ -120,6 +89,7 @@ export function SiteHeader() {
           </div>
         ))}
       </nav>
+      <Link className="header-plan-button" href="/contact" onClick={closeMenus}>Plan My Safari <span aria-hidden="true">→</span></Link>
     </header>
   )
 }
