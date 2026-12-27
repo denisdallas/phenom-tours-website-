@@ -6,41 +6,78 @@ import { useState } from "react"
 import { Menu, MessageCircle, X, Music2 } from "lucide-react"
 
 const links = [
-  ["Home", "/"],
-  ["Destinations", "/destinations"],
-  ["Packages", "/tour-packages"],
-  ["Services", "/services"],
-  ["Gallery", "/gallery"],
-  ["Search Tour", "/search"],
-  ["Blog", "/blog"],
-  ["About", "/about"],
-  ["Contact", "/contact"],
+  { label: "Home", href: "/" },
+  {
+    label: "Destinations",
+    href: "/destinations",
+    children: [
+      { label: "All destinations", href: "/destinations", description: "Explore East Africa" },
+      { label: "Uganda", href: "/destinations/uganda", description: "Gorillas, wildlife and birding" },
+      { label: "Kenya", href: "/destinations/kenya", description: "Wildlife and open savannahs" },
+      { label: "Rwanda", href: "/destinations/rwanda", description: "Primate encounters and culture" },
+      { label: "Tanzania", href: "/destinations/tanzania", description: "Iconic wildlife landscapes" },
+    ],
+  },
+  {
+    label: "Packages",
+    href: "/tour-packages",
+    children: [
+      { label: "All safari packages", href: "/tour-packages", description: "Browse our journeys" },
+      { label: "Search tours", href: "/search", description: "Find a trip that fits" },
+      { label: "Request a tailor-made safari", href: "/contact", description: "Plan around your interests" },
+    ],
+  },
+  { label: "Services", href: "/services" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ]
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [activeMenu, setActiveMenu] = useState<string | null>(null)
+
+  const closeMenus = () => {
+    setOpen(false)
+    setActiveMenu(null)
+  }
+
   return (
     <header className="site-header" onKeyDown={event => {
-      if (event.key === "Escape" && open) {
-        setOpen(false)
+      if (event.key === "Escape") {
+        closeMenus()
         event.currentTarget.querySelector<HTMLButtonElement>(".menu-toggle")?.focus()
       }
     }}>
-      <Link href="/" className="brand" aria-label="Phenom Tours & Travel home" onClick={() => setOpen(false)}>
+      <Link href="/" className="brand" aria-label="Phenom Tours & Travel home" onClick={closeMenus}>
         <img src="/logo.png" alt="Phenom Tours & Travel" width={242} height={65} />
       </Link>
       <button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? <X size={24} /> : <Menu size={24} />}
       </button>
-      <nav id="main-navigation" className={`main-nav${open ? " is-open" : ""}`} aria-label="Main navigation">
-        {links.map(([label, href]) => (
-          <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>
+      <nav id="main-navigation" className={`main-nav${open ? " is-open" : ""}`} aria-label="Main navigation" onMouseLeave={() => setActiveMenu(null)} onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveMenu(null)
+      }}>
+        {links.map(item => (
+          <div className={`nav-item${activeMenu === item.label ? " is-active" : ""}`} key={item.label}
+            onMouseEnter={() => { if (item.children && window.matchMedia("(min-width: 1101px)").matches) setActiveMenu(item.label) }}>
+            <div className="nav-item-heading">
+              <Link href={item.href} onClick={closeMenus}>{item.label}</Link>
+              {item.children && <button className="nav-dropdown-toggle" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMenu === item.label || open} onClick={() => setActiveMenu(activeMenu === item.label ? null : item.label)}><span aria-hidden="true">⌄</span></button>}
+            </div>
+            {item.children && <div className={`nav-dropdown${activeMenu === item.label ? " is-visible" : ""}`} aria-label={`${item.label} submenu`}>
+              {item.children.map(child => <Link key={child.href + child.label} href={child.href} onClick={closeMenus}>
+                <span>{child.label}</span>
+                {child.description && <small>{child.description}</small>}
+              </Link>)}
+            </div>}
+          </div>
         ))}
       </nav>
     </header>
   )
 }
-
 export function SiteFooter() {
   return (
     <footer className="site-footer">
