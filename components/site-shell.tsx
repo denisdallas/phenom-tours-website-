@@ -33,7 +33,7 @@ const links: NavigationItem[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "All services", href: "/services", description: "How we plan your journey" },
+      { label: "All services", href: "/services#services-overview", description: "How we plan your journey" },
       { label: "Safari packages", href: "/tour-packages", description: "Explore our planned journeys" },
       { label: "Tailor-made safari", href: "/contact", description: "Shape a trip around your interests" },
       { label: "Destinations", href: "/destinations", description: "Discover East Africa" },
@@ -52,7 +52,7 @@ const links: NavigationItem[] = [
     label: "Blog",
     href: "/blog",
     children: [
-      { label: "Travel journal", href: "/blog", description: "Stories, ideas and travel advice" },
+      { label: "Travel journal", href: "/blog#latest-stories", description: "Stories, ideas and travel advice" },
       { label: "Safari packages", href: "/tour-packages", description: "Find a journey to inspire you" },
       { label: "Destinations", href: "/destinations", description: "Explore the region" },
     ],
@@ -109,7 +109,7 @@ export function SiteHeader() {
             onMouseEnter={() => { if (item.children && window.matchMedia("(min-width: 1101px)").matches) setActiveMenu(item.label) }}>
             <div className="nav-item-heading">
               <Link href={item.href} onClick={closeMenus}>{item.label}</Link>
-              {item.children && <button className="nav-dropdown-toggle" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMenu === item.label} onClick={() => setActiveMenu(activeMenu === item.label ? null : item.label)}><span aria-hidden="true">⌄</span></button>}
+              {item.children && <button className="nav-dropdown-toggle" type="button" aria-haspopup="true" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMenu === item.label} onClick={() => setActiveMenu(activeMenu === item.label ? null : item.label)}><span aria-hidden="true">⌄</span></button>}
             </div>
             {item.children && <div className={`nav-dropdown${activeMenu === item.label ? " is-visible" : ""}`} aria-label={`${item.label} submenu`}>
               {item.children.map(child => <Link key={child.href + child.label} href={child.href} onClick={closeMenus}>
