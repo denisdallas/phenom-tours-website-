@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return [{ source: "/destinations/uganda/contact", destination: "/contact?destination=Uganda", permanent: true }, { source: "/booking-terms-and-conditions/tour-packages/:slug", destination: "/tour-packages/:slug", permanent: true }, { source: "/:path*", has: [{ type: "host", value: "www.phenomtoursandtravel.net" }], destination: "https://phenomtoursandtravel.net/:path*", permanent: true }]
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.phenomtoursandtravel.net" }], destination: "https://phenomtoursandtravel.net/:path*", permanent: true }]
   },
   async headers() {
     return [{ source: "/(.*)", headers: [

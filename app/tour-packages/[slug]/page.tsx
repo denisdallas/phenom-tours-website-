@@ -1,4 +1,3 @@
-import { PrintItinerary } from "@/components/print-itinerary"
 import { prioritySafaris } from "@/lib/priority-safaris"
 import { WhatsAppLink } from "@/components/whatsapp-link"
 import type { Metadata } from "next"
@@ -43,7 +42,6 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
       <section className="tour-detail-hero">
         <div className="container tour-detail-layout">
           <div className="tour-detail-main">
-            <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/tour-packages">Safari packages</Link><span>/</span><span>{tour.country}</span></nav>
             <span className="eyebrow">{tour.country} SAFARI · {tour.duration}</span>
             <h1>{priority?.title || tour.title.trim()}</h1>
             {opening && <p>{opening}</p>}
@@ -64,10 +62,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
             <span className="eyebrow">YOUR SAFARI STARTS HERE</span>
             {tour.price ? <><strong>{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</strong><p>Request a written quote to confirm the rate for your dates and group size, room-sharing arrangements, and any single-room supplement.</p></> : <p>Tailor-made pricing for your travel dates and group size.</p>}
             <p>Contact us to check availability, permits and accommodation options.</p>
-            {tour.inclusions?.some(item => /permit/i.test(item)) && <div className="permit-summary"><strong>Permits included in this itinerary</strong><ul>{tour.inclusions.filter(item => /permit/i.test(item)).map(item => <li key={item}>{item}</li>)}</ul></div>}
             <Link className="button button-orange" href={`/contact?tour=${encodeURIComponent(tour.title.trim())}`}>Request a quote</Link>
-            <WhatsAppLink className="text-link" href={"https://wa.me/256764388326?text=" + encodeURIComponent("Hello, I would like to ask about " + tour.title.trim())} target="_blank" rel="noreferrer">WhatsApp our team</WhatsAppLink>
-            <PrintItinerary />
+            <WhatsAppLink className="text-link" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp our team</WhatsAppLink>
           </aside>
         </div>
       </section>

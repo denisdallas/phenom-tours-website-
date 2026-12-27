@@ -1,84 +1,84 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
 import { trackEnquiry } from "@/lib/enquiry-analytics"
+import { useState, type FormEvent } from "react"
 
-const WEB3FORMS_ACCESS_KEY = "e4f7625d-5940-462d-ab14-93a32a40e22d"
-type Status = "idle" | "sending" | "success" | "error"
+const WEB3FORMS_ACCESS_KEY = "e4f7625d-5980-462d-ab14-93a32a40e22d"
+
+type SubmissionStatus = "idle" | "invalid" | "sending" | "success" | "error"
 
 export function QuoteForm({ initialTour = "", initialDestination = "" }: { initialTour?: string; initialDestination?: string }) {
-  const [status, setStatus] = useState<Status>("idle")
-  const [message, setMessage] = useState("")
-  const [datePreference, setDatePreference] = useState("Flexible")
+  const [status, setStatus] = useState<SubmissionStatus>("idle")
+  const [statusMessage, setStatusMessage] = useState("")
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (status === "sending") return
     const form = event.currentTarget
-    const data = new FormData(form)
-    const start = String(data.get("start_date") || "")
-    const end = String(data.get("end_date") || "")
-    if (start && end && end < start) {
-      setStatus("error")
-      setMessage("Please choose an end date on or after your start date.")
+    const formData = new FormData(form)
+    const startDate = String(formData.get("start_date") || "")
+    const endDate = String(formData.get("end_date") || "")
+
+    if (startDate && endDate && endDate < startDate) {
+      setStatus("invalid")
+      setStatusMessage("The end date must be on or after the start date.")
       form.querySelector<HTMLInputElement>("[name='end_date']")?.focus()
       return
     }
-    data.append("access_key", WEB3FORMS_ACCESS_KEY)
-    data.append("subject", "New safari enquiry from the Phenom Tours website")
-    setStatus("sending")
-    setMessage("Sending your enquiry…")
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data })
-      const result: { success?: boolean } = await response.json()
-      if (!response.ok || !result.success) throw new Error("Submission was not accepted")
-      form.reset()
-      setDatePreference("Flexible")
-      setStatus("success")
-      setMessage("Thank you. Your enquiry has been sent. Our team will reply to the email address you provided.")
 
+    const messageField = form.elements.namedItem("message") as HTMLTextAreaElement
+    if (!messageField.value.trim()) {
+      messageField.setCustomValidity("Please enter a message about your safari.")
+      messageField.reportValidity()
+      return
+    }
+
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY)
+    formData.append("subject", "New safari enquiry from the Phenom Tours website")
+    setStatus("sending")
+    setStatusMessage("Sending your enquiry…")
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      })
+      const data: { success?: boolean } = await response.json()
+
+      if (!response.ok || !data.success) {
+        throw new Error("The enquiry could not be sent.")
+      }
+
+      form.reset()
+      setStatus("success")
+      setStatusMessage("Thank you. Your enquiry has been sent to Phenom Tours. Our team will reply using the email address you provided.")
     } catch {
       setStatus("error")
-      setMessage("Your enquiry could not be sent. Please try again or contact us by email.")
+      setStatusMessage("We could not send your enquiry just now. Please try again or email info@phenomtoursandtravel.com.")
       return
     }
     trackEnquiry("generate_lead", "enquiry_form")
   }
 
+  const alertStatus = status === "invalid" || status === "error"
+
   return <form className="quote-form" onSubmit={submit}>
     <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
     <div className="form-grid">
-      <label>Full name *<input name="name" autoComplete="name" maxLength={120} required /></label>
-      <label>Email address *<input name="email" type="email" autoComplete="email" required /></label>
-      <label>Group size *<select name="number_of_guests" defaultValue="" required>
-        <option value="" disabled>Select group size</option><option>Unsure</option>
-        {Array.from({ length: 12 }, (_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
-        <option>More than 12</option>
-      </select></label>
-      <label>Destination<select name="destination" defaultValue={["Uganda", "Rwanda", "Kenya", "Tanzania"].includes(initialDestination) ? initialDestination : "Help me choose"}>
-        <option>Help me choose</option><option>Uganda</option><option>Rwanda</option><option>Kenya</option><option>Tanzania</option><option>Multiple countries</option>
-      </select></label>
-      <label className="form-span">Safari or package<input name="preferred_tour" defaultValue={initialTour} placeholder="Enter a safari name or leave blank for help choosing" maxLength={200} /></label>
-      <label className="form-span">Travel dates<select name="date_preference" value={datePreference} onChange={event => setDatePreference(event.target.value)}>
-        <option>Flexible</option><option>Month and year</option><option>Exact dates</option>
-      </select></label>
-      {datePreference === "Month and year" && <label className="form-span">Preferred month<input name="travel_month" type="month" /></label>}
-      {datePreference === "Exact dates" && <>
-        <label>Start date<input name="start_date" type="date" /></label>
-        <label>End date<input name="end_date" type="date" /></label>
-      </>}
-      <label>Preferred duration<input name="preferred_duration" placeholder="Optional, e.g. 7 days" maxLength={60} /></label>
-      <label>Budget per person (USD)<input name="approximate_budget" placeholder="Optional" maxLength={80} /></label>
-      <label>Accommodation<select name="accommodation" defaultValue="No preference"><option>No preference</option><option>Budget</option><option>Mid-range</option><option>Luxury</option></select></label>
-      <label>WhatsApp or phone (optional)<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
-      <label>Preferred contact<select name="contact_method" defaultValue="Email"><option>Email</option><option>WhatsApp</option><option>Phone</option></select></label>
-      <label className="form-span">Interests and message<textarea name="message" rows={4} maxLength={2000} placeholder="Tell us about the experiences you’re interested in" /></label>
-      <label className="consent form-span"><input name="marketing_consent" type="checkbox" value="yes" /> I would like to receive occasional travel news and offers.</label>
+      <label>Full Name *<input name="name" type="text" autoComplete="name" pattern={".*[^\\s].*"} maxLength={120} required /></label>
+      <label>Email Address *<input name="email" type="email" autoComplete="email" required /></label>
+      <label>Phone Number *<input name="phone" type="tel" autoComplete="tel" maxLength={40} required /></label>
+      <label>Preferred Destination *<select name="destination" required defaultValue={initialDestination}><option value="" disabled>Select a destination</option><option>Uganda</option><option>Kenya</option><option>Rwanda</option><option>Tanzania</option><option>Multiple countries</option></select></label>
+      <label className="form-span">Preferred Tour / Package<input name="preferred_tour" type="text" defaultValue={initialTour} /></label>
+      <label>Preferred Start Date *<input name="start_date" type="date" required /></label>
+      <label>Preferred End Date *<input name="end_date" type="date" required /></label>
+      <label>Number of Guests<input name="number_of_guests" type="number" min="1" max="50" defaultValue="2" /></label>
+      <label>Approximate Budget<input name="approximate_budget" type="text" placeholder="e.g. USD 3,000 per person" /></label>
+      <fieldset className="form-span"><legend>Are your dates flexible?</legend><label className="radio-label"><input type="radio" name="dates_flexible" value="Yes" defaultChecked /> Yes</label><label className="radio-label"><input type="radio" name="dates_flexible" value="No" /> No</label></fieldset>
+      <label className="form-span">Special Requests &amp; Message *<textarea name="message" rows={5} onInput={event => event.currentTarget.setCustomValidity("")} maxLength={1000} required placeholder="Tell us what you would love to experience" /></label>
+      <label className="consent form-span"><input name="marketing_consent" type="checkbox" value="yes" /> I would like to receive occasional news and travel offers from Phenom Tours &amp; Travel.</label>
     </div>
-    {message && <p className={"form-message" + (status === "error" ? " form-error" : "")} role={status === "error" ? "alert" : "status"}>
-      {message}{status === "error" && <> <a href="mailto:info@phenomtoursandtravel.com">Email us directly</a>.</>}
-    </p>}
-    <button className="button button-orange form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending enquiry…" : "Get My Free Safari Quote"}</button>
-    <p className="form-note">Your enquiry is sent to Phenom Tours through Web3Forms. Read our <a href="/privacy-policy">privacy policy</a>.</p>
+    {statusMessage && <p className={`form-message${alertStatus ? " form-error" : ""}`} role={alertStatus ? "alert" : "status"}>{statusMessage}{status === "error" && <> <a href="mailto:info@phenomtoursandtravel.com">Email us directly</a>.</>}</p>}
+    <button className="button button-orange form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending enquiry…" : "Send enquiry"}</button>
+    <p className="form-note">Your enquiry is sent to Phenom Tours through Web3Forms so we can respond. See our <a href="/privacy-policy">privacy policy</a>.</p>
   </form>
 }
