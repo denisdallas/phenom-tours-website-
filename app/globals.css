@@ -351,7 +351,7 @@ body{font-size:clamp(1rem,1.15vw,1.125rem)}
   .hero{height:auto;min-height:570px}
   .hero-shade{background:linear-gradient(90deg,rgba(8,22,16,.82),rgba(8,22,16,.44))}
   .hero-content{
-    width:min(100% - 40px,620px);
+    width:min(calc(100% - 40px),620px);
     padding:66px 0 82px;
     margin-inline:auto;
   }
