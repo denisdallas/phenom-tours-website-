@@ -7,6 +7,7 @@ import { TourCard, PostCard } from "@/components/content"
 import { WhatsAppLink } from "@/components/whatsapp-link"
 import { ReviewStrip, TravellerReviews } from "@/components/traveller-reviews"
 import { SafariFaqs } from "@/components/safari-faqs"
+import { homeCopy } from "@/lib/home-copy"
 
 const countryOrder = ["Uganda", "Rwanda", "Kenya", "Tanzania"]
 const featuredSlugs = [
@@ -55,23 +56,31 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
   const schema = { "@context": "https://schema.org", "@type": "TravelAgency", name: "Phenom Tours & Travel", url: "https://phenomtoursandtravel.net", telephone: "+256764388326", email: "info@phenomtoursandtravel.com", address: { "@type": "PostalAddress", addressLocality: "Matugga", addressCountry: "UG" } }
   return <>
     <Head>
-      <title>Uganda Safaris &amp; Gorilla Trekking | Phenom Tours &amp; Travel</title>
-      <meta name="description" content="Plan a private Uganda safari with local guides. Explore Bwindi gorilla trekking, Mabamba birding and wildlife tours, then request a personalised quote." />
+      <title>{homeCopy.title}</title>
+      <meta name="description" content={homeCopy.description} />
       <link rel="canonical" href="https://phenomtoursandtravel.net/" />
-      <meta property="og:title" content="Uganda Safaris | Phenom Tours & Travel" />
-      <meta property="og:description" content="Discover Uganda and East Africa with a locally guided private safari." />
+      <meta property="og:title" content={homeCopy.title} />
+      <meta property="og:description" content={homeCopy.description} />
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Phenom Tours & Travel" />
+      <meta property="og:url" content="https://phenomtoursandtravel.net/" />
+      <meta property="og:image" content={homeCopy.socialImage} />
+      <meta property="og:image:alt" content="Illustrated East African safari landscape" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={homeCopy.title} />
+      <meta name="twitter:description" content={homeCopy.description} />
+      <meta name="twitter:image" content={homeCopy.socialImage} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </Head>
     <main className="home-page">
-      <section className="home-hero" aria-label="Discover Uganda and East Africa">
+      <section className="home-hero" aria-label="Discover the Wonders of Uganda and East Africa">
         <img className="home-hero-image" src="/media/safari-hero.jpg" alt="" fetchPriority="high" width={1536} height={864} />
         <div className="home-hero-wash" />
         <div className="home-hero-content">
-          <span className="hero-label">LOCALLY GUIDED · EAST AFRICA</span>
-          <h1>Discover Uganda &amp; East Africa <em>on a Private African Safari</em></h1>
-          <p>Track mountain gorillas, encounter remarkable wildlife and explore the beauty of East Africa with our Uganda-based team.</p>
+          <span className="hero-label">{homeCopy.eyebrow}</span>
+          <h1>{homeCopy.headingLead} <span className="hero-highlight">{homeCopy.headingHighlight}</span></h1>
+          <p>{homeCopy.heroDescription}</p>
           <div className="hero-actions">
             <Link className="button button-orange hero-primary" href="/tour-packages">Explore Safari Packages <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="button button-hero-outline" href="/contact">Get a Free Safari Quote <ArrowRight size={17} aria-hidden="true" /></Link>
