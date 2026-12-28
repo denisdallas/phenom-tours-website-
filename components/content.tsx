@@ -7,20 +7,15 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow?: string; t
   return <section className="page-intro"><div className="container"><span className="eyebrow">{eyebrow || "PHENOM TOURS & TRAVEL"}</span><h1>{title}</h1>{description && <p>{description}</p>}</div></section>
 }
 
-export function TourCard({ tour, compact = false }: { tour: Tour; compact?: boolean }) {
-  return <article className={"tour-card" + (compact ? " tour-card-compact" : "")}>
-    <Link className="card-image" href={`/tour-packages/${encodeURIComponent(tour.slug)}`} aria-label={`View ${tour.title.trim()}`}>
-      {getSanityImageUrl(tour.featuredImage) && <img src={getSanityImageUrl(tour.featuredImage, 640)} srcSet={[360, 640, 900].map(width => `${getSanityImageUrl(tour.featuredImage, width)} ${width}w`).join(", ")} sizes="(max-width: 650px) 94vw, (max-width: 900px) 46vw, 400px" alt={tour.featuredImage?.alt || tour.title.trim()} loading="lazy" />}
-      {compact && <span className="card-photo-meta">{tour.duration} · {tour.country}</span>}
-    </Link>
-    <div className="card-body">
-      {!compact && <p className="card-meta">{tour.duration || "Tailor-made safari"} · {tour.country}</p>}
-      <h3><Link href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>{tour.title.trim()}</Link></h3>
-      {!compact && <p>{tour.shortDescription}</p>}
-      {tour.price ? <p className="tour-price">{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</p> : null}
-      {compact && tour.price ? <small className="price-note">Listed price · confirm with our team</small> : null}
-      <Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <span aria-hidden="true">→</span></Link>
+export function TourCard({ tour }: { tour: Tour }) {
+  return <article className="tour-card">
+    <Link className="card-image" href={`/tour-packages/${encodeURIComponent(tour.slug)}`} aria-label={`View ${tour.title}`}>
+      {getSanityImageUrl(tour.featuredImage) && <img src={getSanityImageUrl(tour.featuredImage, 640)} srcSet={[360, 640, 900].map(width => `${getSanityImageUrl(tour.featuredImage, width)} ${width}w`).join(", ")} sizes="(max-width: 520px) 94vw, (max-width: 780px) 46vw, 400px" alt={tour.featuredImage?.alt || tour.title} loading="lazy" />}
 
+    </Link>
+    <div className="card-body"><p className="card-meta">{tour.duration || "Tailor-made safari"} <span>·</span> {tour.country}</p>
+      <h3><Link href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>{tour.title.trim()}</Link></h3>
+      <p>{tour.shortDescription}</p>{tour.price ? <p className="tour-price">{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</p> : null}<Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <span aria-hidden="true">→</span></Link>
     </div>
   </article>
 }

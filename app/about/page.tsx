@@ -16,13 +16,13 @@ export default function AboutPage() {
       />
       <section className="content-section">
         <div className="container about-content">
-          <section id="our-story">
+          <section>
             <span className="eyebrow">OUR STORY</span>
             <h2>Locally planned journeys across East Africa</h2>
             <p>From our base in Uganda, we help travellers plan safaris across Uganda, Kenya, Rwanda and Tanzania. Start with the experiences that interest you, such as gorilla trekking, chimpanzee tracking, birding, wildlife viewing or community visits, and we can shape an itinerary around your travel dates, pace and comfort.</p>
             <p>We believe the best trips are shaped around the people taking them: their interests, group size, budget and curiosity. Our team works with local guides and partners to bring context to the places you visit, from forests and wetlands to savannah parks and lakeside communities.</p>
           </section>
-          <section id="how-we-plan">
+          <section>
             <h2>How we plan your safari</h2>
             <h3>Start with your interests</h3>
             <p>Tell us what you want to see and how you like to travel. We tailor each safari to your dates, budget, preferred accommodation and the moments you hope to experience.</p>
