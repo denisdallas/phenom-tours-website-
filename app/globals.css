@@ -40,13 +40,13 @@ p{margin-bottom:1em}
 .brand img{width:100%;height:auto;mix-blend-mode:multiply}
 .main-nav,.header-actions{display:flex;align-items:center}
 .main-nav{gap:clamp(13px,1.65vw,27px)}
-.main-nav>a,.nav-dropdown>summary{font-size:14px;font-weight:650;color:var(--deep);white-space:nowrap;line-height:1.3}
+.main-nav>a,.nav-trigger{font-size:14px;font-weight:650;color:var(--deep);white-space:nowrap;line-height:1.3}
 .nav-dropdown{position:relative}
-.nav-dropdown>summary{display:flex;align-items:center;gap:3px;list-style:none}
-.nav-dropdown>summary::-webkit-details-marker{display:none}
-.nav-dropdown[open]>summary{color:var(--orange-ink)}
-.nav-popover{position:absolute;top:calc(100% + 15px);left:-14px;min-width:205px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px #18332224}
+.nav-trigger{display:flex;align-items:center;gap:3px;background:none;border:0;padding:0;font-family:inherit}
+.nav-trigger[aria-expanded=true]{color:var(--orange-ink)}
+.nav-popover{position:absolute;top:100%;left:-14px;min-width:205px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px #18332224}
 .nav-popover a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);font-size:14px;font-weight:600}
+.nav-popover{z-index:30}.nav-dropdown::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none}
 .nav-popover a:hover{background:var(--sand);text-decoration:none}
 .header-actions{gap:8px;flex-shrink:0}
 .header-cta{white-space:nowrap}
@@ -242,7 +242,7 @@ textarea{resize:vertical}
   .header-inner{width:calc(100% - 40px);gap:14px;height:70px}
   .brand{width:145px}
   .main-nav{gap:12px}
-  .main-nav>a,.nav-dropdown>summary{font-size:13px}
+  .main-nav>a,.nav-trigger{font-size:13px}
   .header-cta{padding:10px 15px;min-height:42px}
   .destination-showcase{grid-template-columns:1fr}
   .showcase-intro{max-width:650px}
@@ -253,8 +253,8 @@ textarea{resize:vertical}
   .header-inner{height:68px}
   .main-nav{display:none;position:absolute;top:100%;left:12px;right:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 24px #182e1d26;max-height:calc(100dvh - 84px);overflow:auto}
   .main-nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .main-nav>a,.nav-dropdown>summary{font-size:16px;padding:12px;min-height:44px}
-  .nav-dropdown>summary{justify-content:space-between}
+  .main-nav>a,.nav-trigger{font-size:16px;padding:12px;min-height:44px}
+  .nav-trigger{justify-content:space-between;width:100%}
   .nav-popover{position:static;box-shadow:none;border:0;border-radius:0;background:var(--sand);margin:0 0 5px;padding:5px 12px}
   .menu-toggle{display:flex}
   .home-hero{min-height:560px}
@@ -338,3 +338,17 @@ textarea{resize:vertical}
 .journal-heading{margin-top:clamp(32px,5vw,72px)}
 
 .hero-chat{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.home-review-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px}.home-review-links span{font-weight:700;color:var(--muted)}.home-review-links a{text-decoration:underline;text-underline-offset:3px}.price-note{flex-basis:100%;color:var(--muted);font-size:11px}
+
+/* Preserve the published recognition, payment and social links in the footer. */
+.footer-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.footer-social a{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #ffffff40;border-radius:20px}
+.trust-badges{display:grid;grid-template-columns:1fr 1px 1fr;gap:24px;align-items:center;border-top:1px solid #ffffff30;margin-top:28px;padding-top:20px}
+.trust-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.trust-title{font-family:var(--sans);font-size:14px;letter-spacing:0;color:white;margin:0}
+.trust-logo-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.trust-logo-card,.trust-payment-logo{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;padding:5px;width:62px;height:42px;object-fit:contain}
+.trust-logo-card img{width:100%;height:100%;object-fit:contain}
+.trust-divider{height:100%;background:#ffffff30}
+@media(max-width:650px){.trust-badges{grid-template-columns:1fr;gap:16px}.trust-divider{height:1px;width:100%}}
+@media(min-width:901px){.home-featured .tour-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1150px){.home-featured .tour-grid{gap:12px}}

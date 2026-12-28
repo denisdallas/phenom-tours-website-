@@ -12,6 +12,7 @@ const featuredSlugs = [
   "7-days-budget-uganda-safari-gorillas-chimpanzees-and-wildlife",
   "10-days-budget-uganda-safari-gorillas-chimpanzees-birding-and-wildlife",
   "6-days-budget-uganda-safari-shoebill-chimpanzees-and-wildlife",
+  "4-day-uganda-gorilla-and-birding-escape",
 ]
 const quickLinks = [
   { label: "Gorilla trekking", href: "/experiences/gorilla-trekking-uganda", icon: PawPrint },
@@ -28,7 +29,7 @@ const countryDescriptions: Record<string, string> = {
 
 export async function getStaticProps() {
   const [tours, destinations, posts, gallery] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery()])
-  const orderedTours = [...featuredSlugs.map(slug => tours.find(tour => tour.slug === slug)).filter(tour => !!tour), ...tours.filter(tour => !featuredSlugs.includes(tour.slug))].slice(0, 3)
+  const orderedTours = [...featuredSlugs.map(slug => tours.find(tour => tour.slug === slug)).filter(tour => !!tour), ...tours.filter(tour => !featuredSlugs.includes(tour.slug))].slice(0, 4)
   const selectedPosts = [
     "uganda-safari-cost-budget-mid-range-and-luxury-explained",
     "shoebill-birdwatching-at-mabamba-what-to-expect",
@@ -103,7 +104,7 @@ export default function HomePage({ tours, destinations, posts, gallery }: InferG
       </section>
       <section className="section home-experiences">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">SIGNATURE EXPERIENCES</span><h2>Meet Uganda’s wild side</h2><p>Explore the encounters that make a Uganda safari special.</p></div><Link className="text-link" href="/experiences">All experiences <ArrowRight size={16} /></Link></div>
+          <div className="section-heading"><div><span className="eyebrow">SIGNATURE EXPERIENCES</span><h2>Meet Uganda’s wild side</h2><p>Explore the encounters that make a Ugandan safari special.</p></div><Link className="text-link" href="/experiences">All experiences <ArrowRight size={16} /></Link></div>
           <div className="experience-grid">{experienceCards.map(item => <Link className="experience-card" href={item.href} key={item.title}>
             {item.image?.url && <img src={getSanityImageUrl(item.image, 1000)} alt="" loading="lazy" />}
             <span><strong>{item.title}</strong><small>{item.text}</small></span><ArrowRight size={20} aria-hidden="true" />
@@ -119,7 +120,7 @@ export default function HomePage({ tours, destinations, posts, gallery }: InferG
         </div>
       </section>
       {posts.length > 0 && <section className="section home-journal"><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">TRAVEL GUIDE</span><h2>Plan with local insight</h2></div><Link className="text-link" href="/blog">Read the journal <ArrowRight size={16} /></Link></div>
+        <div className="section-heading"><div><span className="eyebrow">THE BLOG</span><h2>Plan with local insight</h2></div><Link className="text-link" href="/blog">Read the blog <ArrowRight size={16} /></Link></div>
         <div className="post-grid">{posts.map(post => <PostCard key={post._id} post={{ ...post, excerpt: post.excerpt ?? undefined, publishedAt: post.publishedAt ?? undefined, featuredImage: post.featuredImage ?? undefined }} />)}</div>
       </div></section>}
       <section className="closing-cta"><div className="container closing-inner"><div><span className="eyebrow">LET’S PLAN YOUR SAFARI</span><h2>Ready to Plan Your Safari?</h2><p>Tell us what inspires you. We’ll help shape your East African journey.</p></div>
