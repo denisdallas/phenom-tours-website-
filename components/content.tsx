@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { PortableText } from "@portabletext/react"
 import type { Destination, Post, Tour } from "@/lib/sanity"
 import { getDestinationSlug, getSanityImageUrl } from "@/lib/sanity"
@@ -19,7 +20,7 @@ export function TourCard({ tour, compact = false }: { tour: Tour; compact?: bool
       {!compact && <p>{tour.shortDescription}</p>}
       {tour.price ? <p className="tour-price">{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</p> : null}
       {compact && tour.price ? <small className="price-note">Listed price · confirm with our team</small> : null}
-      <Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <span aria-hidden="true">→</span></Link>
+      <Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <ArrowRight size={16} aria-hidden="true" /></Link>
 
     </div>
   </article>
@@ -35,7 +36,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
     <Link className="card-image" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`} aria-label={`Explore ${destination.country}`}>
       {getSanityImageUrl(destination.featuredImage) && <img src={getSanityImageUrl(destination.featuredImage)} alt={`${destination.country} safari landscape`} loading="lazy" />}
     </Link>
-    <div className="destination-card-copy"><p className="eyebrow">EAST AFRICA</p><h3>{destination.country}</h3><p>{destination.description}</p><Link className="text-link" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`}>Explore {destination.country} <span aria-hidden="true">→</span></Link></div>
+    <div className="destination-card-copy"><p className="eyebrow">EAST AFRICA</p><h3>{destination.country}</h3><p>{destination.description}</p><Link className="text-link" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`}>Explore {destination.country} <ArrowRight size={16} aria-hidden="true" /></Link></div>
   </article>
 }
 
@@ -44,7 +45,7 @@ export function PostCard({ post }: { post: Post }) {
     <Link className="card-image" href={`/blog/${encodeURIComponent(post.slug)}`} aria-label={`Read ${post.title}`}>
       {getSanityImageUrl(post.featuredImage) && <img src={getSanityImageUrl(post.featuredImage)} alt={post.featuredImage?.alt || post.title} loading="lazy" />}
     </Link>
-    <div className="card-body"><p className="card-meta">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "PHENOM TRAVEL JOURNAL"}</p><h2><Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.title}</Link></h2><p>{post.excerpt}</p><Link className="text-link" href={`/blog/${encodeURIComponent(post.slug)}`}>Read article <span aria-hidden="true">→</span></Link></div>
+    <div className="card-body"><p className="card-meta">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "PHENOM BLOG"}</p><h2><Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.title}</Link></h2><p>{post.excerpt}</p><Link className="text-link" href={`/blog/${encodeURIComponent(post.slug)}`}>Read article <ArrowRight size={16} aria-hidden="true" /></Link></div>
   </article>
 }
 

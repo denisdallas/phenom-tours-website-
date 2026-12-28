@@ -352,3 +352,81 @@ textarea{resize:vertical}
 @media(max-width:650px){.trust-badges{grid-template-columns:1fr;gap:16px}.trust-divider{height:1px;width:100%}}
 @media(min-width:901px){.home-featured .tour-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:901px) and (max-width:1150px){.home-featured .tour-grid{gap:12px}}
+
+/* Phenom's orange is sampled from the existing wordmark. */
+:root{--orange:#f26525;--orange-hover:#ff762f;--orange-ink:#a43b0b;--paper:#fff;--sand:#fff8f0;--line:#e5ded5}
+body{background:#fff}
+.brand{width:192px}
+.brand img{mix-blend-mode:normal}
+.footer-brand .brand{background:#fff;padding:8px;width:185px}
+.button-orange,.hero-primary{background:var(--orange);border-color:var(--orange);color:#17251a}
+.button-orange:hover,.hero-primary:hover{background:var(--orange-hover);border-color:var(--orange-hover);color:#17251a}
+.button-hero-outline{background:#fff8edcc;border-color:var(--orange);color:var(--deep)}
+.button-hero-outline:hover,.button-hero-outline:focus-visible{background:var(--orange);border-color:var(--orange);color:#17251a}
+.hero-chat{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--orange);color:#17251a;text-decoration:none}
+.hero-chat:hover{background:var(--orange-hover);text-decoration:none}
+.home-hero h1 em{color:#e95a17;text-shadow:0 1px 1px #fff4df99}
+.eyebrow::after{background:var(--orange);opacity:1}
+.quick-links svg,.text-link svg,.experience-card>svg,.nav-trigger[aria-expanded=true] svg{color:var(--orange)}
+.text-link{color:var(--deep);text-decoration-color:var(--orange)}
+.text-link:hover{color:var(--orange-ink)}
+.card-photo-meta{background:var(--orange);color:#17251a}
+.card-body .tour-price{color:var(--deep)!important;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:4px}
+.post-card .card-meta{color:var(--orange-ink)}
+.home-featured,.home-experiences,.home-journal,.home-faq{background:#fff}
+.button-line{border-color:var(--orange)}
+.button-line:hover{background:var(--orange);border-color:var(--orange);color:#17251a}
+.review-strip{background:#fff;border-bottom:1px solid var(--line)}
+.review-strip-inner{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:14px 0}
+.review-strip-label{font-size:13px;font-weight:700;color:var(--muted)}
+.review-platform{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--deep)}
+.review-platform:hover{border-color:var(--orange);text-decoration:none}
+.google-wordmark,.tripadvisor-wordmark{font-weight:750;font-size:17px;letter-spacing:-.04em}
+.google-wordmark span:nth-child(1),.google-wordmark span:nth-child(4){color:#4285f4}
+.google-wordmark span:nth-child(2),.google-wordmark span:nth-child(6){color:#b83227}
+.google-wordmark span:nth-child(3){color:#a66a00}
+.google-wordmark span:nth-child(5){color:#188038}
+.tripadvisor-wordmark{color:#184d32}
+.review-rating,.review-stars,.review-controls,.review-author{display:flex;align-items:center;gap:6px}
+.review-rating svg,.review-stars{color:var(--orange)}
+.traveller-reviews{background:var(--sand)}
+.review-card,.accommodation-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
+.review-card{max-width:760px;position:relative}
+.review-card blockquote{font-family:var(--serif);font-size:clamp(20px,2.2vw,32px);line-height:1.4;margin:14px 0 20px;color:var(--deep)}
+.review-author img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+.review-author span{display:block;color:var(--muted);font-size:13px}
+.review-card .text-link{margin-top:14px;font-size:14px}
+.review-controls{margin-top:16px;gap:12px;font-size:13px}
+.review-controls button{border:1px solid var(--line);background:white;color:var(--deep);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.review-controls button:hover{border-color:var(--orange);color:var(--orange-ink)}
+.review-profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.review-empty{color:var(--muted);margin:0}
+.faq-list{max-width:850px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;font-weight:700;color:var(--deep)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary svg{color:var(--orange);flex-shrink:0}
+.faq-list details[open] summary svg{transform:rotate(45deg)}
+.faq-list details p{color:var(--muted);max-width:75ch;padding-right:20px}
+.accommodation-link{margin-top:20px}
+.accommodation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.accommodation-card>svg{color:var(--orange)}
+.accommodation-card h2{font-size:clamp(25px,2.4vw,36px);margin:10px 0}
+.accommodation-card p{color:var(--muted)}
+@media(min-width:901px) and (max-width:1100px){
+  .header-inner{width:calc(100% - 40px);height:68px}
+  .main-nav{display:none;position:absolute;top:100%;left:12px;right:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 24px #182e1d26;max-height:calc(100dvh - 84px);overflow:auto}
+  .main-nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .main-nav>a,.nav-trigger{font-size:16px;padding:12px;min-height:44px}
+  .nav-trigger{justify-content:space-between;width:100%}
+  .nav-popover{position:static;box-shadow:none;border:0;border-radius:0;background:var(--sand);margin:0 0 5px;padding:5px 12px}
+  .menu-toggle{display:flex}
+}
+@media(max-width:900px){.brand{width:174px}}
+@media(max-width:650px){
+  .brand{width:136px}
+  .review-strip-inner{gap:7px;padding:10px 0}
+  .review-strip-label{width:100%;text-align:center}
+  .review-platform{padding:5px 9px;gap:6px;font-size:12px}
+  .accommodation-grid{grid-template-columns:1fr}
+}

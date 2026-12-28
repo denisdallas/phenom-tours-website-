@@ -145,6 +145,22 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   }
 }
 
+export type ReviewSource = "Google" | "Tripadvisor"
+export type VerifiedReview = { _id: string; customerName: string; text: string; rating: number; source: ReviewSource; sourceUrl: string; reviewDate?: string; imageUrl?: string }
+export type ReviewProfile = { source: ReviewSource; rating: number; count: number; checkedAt: string }
+
+export async function getReviewContent(): Promise<{ reviews: VerifiedReview[]; profiles: ReviewProfile[] }> {
+  try {
+    const [reviews, profiles] = await Promise.all([
+      query<VerifiedReview[]>(`*[_type == "testimonial" && reviewVerified == true && source in ["Google", "Tripadvisor"] && defined(sourceUrl) && defined(customerName) && defined(text) && rating >= 1 && rating <= 5] | order(reviewDate desc) [0...12] {_id, customerName, text, rating, source, sourceUrl, reviewDate, "imageUrl": image.asset->url}`),
+      query<ReviewProfile[] | null>(`*[_type == "siteSettings"][0].reviewProfiles[verified == true && source in ["Google", "Tripadvisor"] && rating >= 1 && rating <= 5 && count >= 0 && defined(checkedAt)]{source, rating, count, checkedAt}`),
+    ])
+    return { reviews, profiles: profiles || [] }
+  } catch {
+    return { reviews: [], profiles: [] }
+  }
+}
+
 export async function getSiteSettings(): Promise<SiteSettings | null> {
   try {
     return await query<SiteSettings | null>(`*[_type == "siteSettings"][0]{

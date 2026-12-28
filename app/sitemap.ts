@@ -6,7 +6,7 @@ import { getDestinationSlug, getDestinations, getPosts, getTours } from "@/lib/s
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://phenomtoursandtravel.net"
   const [tours, posts, destinations] = await Promise.all([getTours({ requireAvailable: true }), getPosts({ requireAvailable: true }), getDestinations({ requireAvailable: true })])
-  const staticRoutes = ["", "/about", "/contact", "/destinations", "/gallery", "/services", "/search", "/tour-packages", "/experiences", "/blog", "/privacy-policy", "/booking-terms-and-conditions"]
+  const staticRoutes = ["", "/about", "/contact", "/destinations", "/gallery", "/services", "/search", "/tour-packages", "/experiences", "/blog", "/faq", "/accommodation", "/privacy-policy", "/booking-terms-and-conditions"]
   return [
     ...staticRoutes.map(route => ({ url: `${base}${route}`, changeFrequency: route === "" ? "weekly" as const : "monthly" as const, priority: route === "" ? 1 : 0.7 })),
     ...planningGuides.map(guide => ({ url: `${base}/guides/${guide.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),

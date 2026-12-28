@@ -1,11 +1,12 @@
 import Head from "next/head"
 import type { InferGetStaticPropsType } from "next"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, Binoculars, Compass, Leaf, PawPrint } from "lucide-react"
-import { getDestinations, getDestinationSlug, getGallery, getPosts, getTours, getSanityImageUrl } from "@/lib/sanity"
-import { GOOGLE_PROFILE_URL, TRIPADVISOR_LISTING_URL } from "@/lib/review-links"
+import { ArrowDown, ArrowRight, ArrowUpRight, Binoculars, Compass, Leaf, PawPrint } from "lucide-react"
+import { getDestinations, getDestinationSlug, getGallery, getPosts, getTours, getSanityImageUrl, getReviewContent } from "@/lib/sanity"
 import { TourCard, PostCard } from "@/components/content"
 import { WhatsAppLink } from "@/components/whatsapp-link"
+import { ReviewStrip, TravellerReviews } from "@/components/traveller-reviews"
+import { SafariFaqs } from "@/components/safari-faqs"
 
 const countryOrder = ["Uganda", "Rwanda", "Kenya", "Tanzania"]
 const featuredSlugs = [
@@ -28,7 +29,7 @@ const countryDescriptions: Record<string, string> = {
 }
 
 export async function getStaticProps() {
-  const [tours, destinations, posts, gallery] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery()])
+  const [tours, destinations, posts, gallery, reviewContent] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery(), getReviewContent()])
   const orderedTours = [...featuredSlugs.map(slug => tours.find(tour => tour.slug === slug)).filter(tour => !!tour), ...tours.filter(tour => !featuredSlugs.includes(tour.slug))].slice(0, 4)
   const selectedPosts = [
     "uganda-safari-cost-budget-mid-range-and-luxury-explained",
@@ -36,6 +37,7 @@ export async function getStaticProps() {
     "how-many-days-do-you-need-for-a-uganda-safari.",
   ].map(slug => posts.find(post => post.slug === slug)).filter(post => !!post)
   return { props: {
+    reviewContent,
     tours: orderedTours.map(({ _id, title, slug, country, duration, price, priceDescription, shortDescription, featuredImage }) => ({ _id, title, slug, country, duration, price: price ?? null, priceDescription: priceDescription ?? null, shortDescription: shortDescription ?? null, featuredImage: featuredImage ?? null })),
     destinations: destinations.sort((a, b) => countryOrder.indexOf(a.country.trim()) - countryOrder.indexOf(b.country.trim())).map(item => ({ _id: item._id, country: item.country, slug: getDestinationSlug(item), image: item.featuredImage ?? null })),
     posts: selectedPosts.map(({ _id, title, slug, excerpt, publishedAt, featuredImage }) => ({ _id, title, slug, excerpt: excerpt ?? null, publishedAt: publishedAt ?? null, featuredImage: featuredImage ?? null })),
@@ -43,7 +45,7 @@ export async function getStaticProps() {
   }, revalidate: 60 }
 }
 
-export default function HomePage({ tours, destinations, posts, gallery }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function HomePage({ tours, destinations, posts, gallery, reviewContent }: InferGetStaticPropsType<typeof getStaticProps>) {
   const photo = (pattern: RegExp) => gallery.find(item => pattern.test(item.title))?.image
   const experienceCards = [
     { title: "Gorilla trekking", text: "Explore the forests of Bwindi.", image: photo(/silverback gorilla|gorilla trekking/i), href: "/experiences/gorilla-trekking-uganda" },
@@ -71,13 +73,14 @@ export default function HomePage({ tours, destinations, posts, gallery }: InferG
           <h1>Discover Uganda &amp; East Africa <em>on a Private African Safari</em></h1>
           <p>Track mountain gorillas, encounter remarkable wildlife and explore the beauty of East Africa with our Uganda-based team.</p>
           <div className="hero-actions">
-            <Link className="button button-green" href="/tour-packages">Explore Safari Packages <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link className="button button-orange hero-primary" href="/tour-packages">Explore Safari Packages <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="button button-hero-outline" href="/contact">Get a Free Safari Quote <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-          <WhatsAppLink className="hero-chat" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">Chat with a Safari Expert ↗</WhatsAppLink>
+          <WhatsAppLink className="hero-chat" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">Chat with a Safari Expert <ArrowUpRight size={15} aria-hidden="true" /></WhatsAppLink>
         </div>
         <a className="home-scroll" href="#explore"><ArrowDown size={18} aria-hidden="true" /> Scroll to explore</a>
       </section>
+      <ReviewStrip profiles={reviewContent.profiles} />
       <div className="quick-links" aria-label="Explore safari experiences">
         <div className="container quick-links-inner">{quickLinks.map(({ label, href, icon: Icon }) =>
           <Link href={href} key={label}><Icon size={25} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span></Link>)}</div>
@@ -96,7 +99,7 @@ export default function HomePage({ tours, destinations, posts, gallery }: InferG
       </section>
       <section className="section home-featured">
         <div className="container">
-          <div className="center-heading"><span className="eyebrow">FEATURED PACKAGES</span><h2>Find Your Next Adventure</h2><p>Explore a starting itinerary and tailor the details with our local team.</p><div className="home-review-links"><span>Guest reviews</span><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noreferrer">Google ↗</a><a href={TRIPADVISOR_LISTING_URL} target="_blank" rel="noreferrer">Tripadvisor ↗</a></div></div>
+          <div className="center-heading"><span className="eyebrow">FEATURED PACKAGES</span><h2>Find Your Next Adventure</h2><p>Explore a starting itinerary and tailor the details with our local team.</p></div>
           <div className="tour-grid">{tours.map(tour => <TourCard compact key={tour._id} tour={{ ...tour, price: tour.price ?? undefined, priceDescription: tour.priceDescription ?? undefined, shortDescription: tour.shortDescription ?? undefined, featuredImage: tour.featuredImage ?? undefined }} />)}</div>
           {!tours.length && <p className="empty-state">Our team can help you plan a <Link href="/contact">custom safari</Link>.</p>}
           <div className="center-action"><Link className="button button-line" href="/tour-packages">View All Packages <ArrowRight size={16} aria-hidden="true" /></Link></div>
@@ -116,9 +119,14 @@ export default function HomePage({ tours, destinations, posts, gallery }: InferG
         <div className="team-copy"><span className="eyebrow">WHY PHENOM</span><h2>The People Behind the Journey</h2>
           <p>Our Uganda-based team brings local knowledge and personal service to every journey, from choosing a route to coordinating lodges, permits and transport.</p>
           <Link className="text-link" href="/about">Meet Phenom <ArrowRight size={16} /></Link>
-          <div className="review-links"><span>Guest feedback</span><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noreferrer">Google reviews ↗</a><a href={TRIPADVISOR_LISTING_URL} target="_blank" rel="noreferrer">Tripadvisor ↗</a></div>
         </div>
       </section>
+      <TravellerReviews reviews={reviewContent.reviews} />
+      <section className="section home-faq"><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">SAFARI PLANNING</span><h2>Frequently Asked Questions</h2></div><Link className="text-link" href="/faq">All FAQs <ArrowRight size={16} /></Link></div>
+        <SafariFaqs limit={3} />
+        <Link className="text-link accommodation-link" href="/accommodation">Explore safari accommodation <ArrowRight size={16} /></Link>
+      </div></section>
       {posts.length > 0 && <section className="section home-journal"><div className="container">
         <div className="section-heading"><div><span className="eyebrow">THE BLOG</span><h2>Plan with local insight</h2></div><Link className="text-link" href="/blog">Read the blog <ArrowRight size={16} /></Link></div>
         <div className="post-grid">{posts.map(post => <PostCard key={post._id} post={{ ...post, excerpt: post.excerpt ?? undefined, publishedAt: post.publishedAt ?? undefined, featuredImage: post.featuredImage ?? undefined }} />)}</div>
