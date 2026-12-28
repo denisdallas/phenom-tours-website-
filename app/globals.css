@@ -430,3 +430,13 @@ body{background:#fff}
   .review-platform{padding:5px 9px;gap:6px;font-size:12px}
   .accommodation-grid{grid-template-columns:1fr}
 }
+
+.home-hero h1 .hero-highlight{display:block;color:var(--orange);font-weight:700;text-shadow:0 1px 1px #4b230b99}
+.home-hero .hero-label{letter-spacing:.14em;line-height:1.5}
+.home-hero-content>p{max-width:700px}
+.footer-grid .footer-slogan{color:#fff;font-style:italic;font-weight:600}
+@media(max-width:650px){
+  .home-hero .hero-label{font-size:10px;letter-spacing:.1em}
+  .home-hero h1 .hero-highlight{font-weight:600}
+  .home-hero-content>p{font-size:15px;line-height:1.5}
+}

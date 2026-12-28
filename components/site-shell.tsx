@@ -100,6 +100,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Link href="/" className="brand"><img src="/media/phenom-logo-transparent.png" alt="Phenom Tours & Travel" width={500} height={140} /></Link>
           <p>Thoughtfully planned birding, primate, wildlife and community safaris across East Africa.</p>
+          <p className="footer-slogan">Beyond the Ordinary</p>
         </div>
         <div><h2>Explore</h2><Link href="/destinations">Destinations</Link><Link href="/tour-packages">Tour packages</Link><Link href="/gallery">Gallery</Link><Link href="/search">Search tours</Link></div>
         <div><h2>Company</h2><Link href="/about">About us</Link><Link href="/blog">Blog</Link><Link href="/faq">FAQs</Link><Link href="/accommodation">Accommodation</Link><Link href="/contact">Contact</Link><Link href="/booking-terms-and-conditions">Booking terms</Link><Link href="/privacy-policy">Privacy policy</Link></div>

@@ -19,7 +19,7 @@ export default function AboutPage() {
           <section id="our-story">
             <span className="eyebrow">OUR STORY</span>
             <h2>Locally planned journeys across East Africa</h2>
-            <p>From our base in Uganda, we help travellers plan safaris across Uganda, Kenya, Rwanda and Tanzania. Start with the experiences that interest you, such as gorilla trekking, chimpanzee tracking, birding, wildlife viewing or community visits, and we can shape an itinerary around your travel dates, pace and comfort.</p>
+            <p>Phenom Tours &amp; Travel is a Uganda-based tour operator specialising in tailor-made budget, mid-range and luxury safaris across Uganda, Rwanda, Kenya and Tanzania. Our experiences include mountain gorilla trekking, chimpanzee tracking, birdwatching, wildlife safaris and locally hosted community visits.</p>
             <p>We believe the best trips are shaped around the people taking them: their interests, group size, budget and curiosity. Our team works with local guides and partners to bring context to the places you visit, from forests and wetlands to savannah parks and lakeside communities.</p>
           </section>
           <section id="how-we-plan">
