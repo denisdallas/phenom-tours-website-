@@ -5,12 +5,12 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import type { GalleryItem } from "@/lib/sanity"
 import { getSanityImageUrl } from "@/lib/sanity"
 
-export function FilteredGallery({ items }: { items: GalleryItem[] }) {
-  const [country, setCountry] = useState("All destinations")
+export function FilteredGallery({ items, initialCountry = "All destinations" }: { items: GalleryItem[]; initialCountry?: string }) {
+  const [country, setCountry] = useState(initialCountry)
   const [activeId, setActiveId] = useState<string | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const countries = useMemo(() => ["All destinations", ...Array.from(new Set(items.map(item => item.country?.trim()).filter((value): value is string => Boolean(value)))).sort()], [items])
-  const visibleItems = useMemo(() => items.filter(item => (country === "All destinations" || item.country?.trim() === country) && item.image?.url), [items, country])
+  const countries = useMemo(() => ["All destinations", ...Array.from(new Set(items.map(item => item.country?.trim().toLowerCase()).filter((value): value is string => Boolean(value)))).sort().map(value => value.charAt(0).toUpperCase() + value.slice(1))], [items])
+  const visibleItems = useMemo(() => items.filter(item => (country === "All destinations" || item.country?.trim().toLowerCase() === country.toLowerCase()) && item.image?.url), [items, country])
   const activeIndex = visibleItems.findIndex(item => item._id === activeId)
   const activeItem = activeIndex >= 0 ? visibleItems[activeIndex] : null
 

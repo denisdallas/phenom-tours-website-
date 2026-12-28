@@ -4,53 +4,51 @@ import Link from "next/link"
 import { getTours } from "@/lib/sanity"
 import { PageIntro, TourGrid } from "@/components/content"
 
-export const metadata = { title: "East Africa Safari Packages", description: "Browse Uganda, Kenya, Rwanda and Tanzania safari packages. Compare wildlife, birding and primate itineraries, then ask Phenom to tailor a trip to your plans.", alternates: { canonical: "/tour-packages" } }
-
-function singleValue(value: string | string[] | undefined) {
-  return (typeof value === "string" ? value : value?.[0] ?? "").trim()
+export const metadata = {
+  title: "East Africa Safari Packages",
+  description: "Compare Uganda, Rwanda, Kenya and Tanzania safari itineraries by destination, duration, experience and price.",
+  alternates: { canonical: "/tour-packages" },
 }
 
-export default async function TourPackagesPage({ searchParams }: {
-  searchParams: Promise<{ country?: string | string[]; q?: string | string[] }>
-}) {
-  const [params, tours] = await Promise.all([searchParams, getTours()])
-  const country = singleValue(params.country).toLowerCase()
-  const query = singleValue(params.q).slice(0, 100)
-  const term = query.toLowerCase()
-  const countryNames = new Map<string, string>()
-  for (const tour of tours) {
-    const name = tour.country?.trim()
-    if (name) countryNames.set(name.toLowerCase(), name)
-  }
-  const countries = Array.from(countryNames).sort(([, a], [, b]) => a.localeCompare(b))
-  const filtered = tours.filter(tour =>
-    (!country || tour.country?.trim().toLowerCase() === country) &&
-    (!term || [tour.title, tour.country, tour.destination, tour.shortDescription].some(value => value?.toLowerCase().includes(term)))
-  )
+type Filters = { q?: string; country?: string; duration?: string; experience?: string; budget?: string; accommodation?: string }
+const interests: Record<string, string[]> = {
+  gorilla: ["gorilla"], chimpanzee: ["chimpanzee", "chimps"], birding: ["bird", "shoebill"],
+  wildlife: ["wildlife", "game drive", "lions", "rhino"], community: ["community", "cultural"],
+}
 
+export default async function TourPackagesPage({ searchParams }: { searchParams: Promise<Filters> }) {
+  const [raw, tours] = await Promise.all([searchParams, getTours()])
+  const filters = Object.fromEntries(Object.entries(raw).map(([key, value]) => [key, typeof value === "string" ? value.trim().slice(0, 100) : ""])) as Filters
+  const { q = "", country = "", duration = "", experience = "", budget = "", accommodation = "" } = filters
+  const countries = Array.from(new Set(tours.map(tour => tour.country.trim()).filter(Boolean))).sort()
+  const filtered = tours.filter(tour => {
+    const text = [tour.title, tour.country, tour.destination, tour.shortDescription].join(" ").toLowerCase()
+    const days = Number(tour.duration?.match(/\d+/)?.[0] || 0)
+    const matchesDuration = !duration || (duration === "short" && days > 0 && days <= 5) || (duration === "week" && days >= 6 && days <= 9) || (duration === "long" && days >= 10)
+    const matchesBudget = !budget || (tour.price != null && ((budget === "under" && tour.price < 2000) || (budget === "middle" && tour.price >= 2000 && tour.price < 4000) || (budget === "upper" && tour.price >= 4000)))
+    return (!q || text.includes(q.toLowerCase())) && (!country || tour.country.toLowerCase() === country.toLowerCase()) &&
+      matchesDuration && matchesBudget && (!experience || interests[experience]?.some(word => text.includes(word))) &&
+      (!accommodation || text.includes(accommodation.toLowerCase()))
+  })
+  const active = Boolean(q || country || duration || experience || budget || accommodation)
   return <main>
-    <PageIntro title="Explore Safari Tour Packages" description="Compare East Africa itineraries for wildlife, birding and primate experiences. Choose a starting tour, then ask us to tailor it around your dates and interests." />
+    <PageIntro eyebrow="SAFARI PACKAGES" title="Find your next safari" description="Compare real East African itineraries, then ask our Uganda-based team to tailor the route to your plans." />
     <section className="content-section"><div className="container">
-      <div className="section-heading">
-        <div><span className="eyebrow">PERSONALISED EAST AFRICA SAFARIS</span><h2>Find a safari that fits your plans</h2><p>Search by tour name or destination, or filter by country. Each itinerary is a starting point; ask us to tailor the route, activities and accommodation to your dates, group and budget.</p><p>Travelling as a group or booking as an agent? Ask us for rates.</p></div>
-        <div className="hero-actions"><Link className="button button-orange" href="/contact">Request a tailor-made quote</Link><WhatsAppLink className="button button-outline" style={{ color: "var(--green)", borderColor: "var(--green)" }} href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp Us</WhatsAppLink></div>
-      </div>
-      {!country && !query && <PrioritySafariLinks tours={tours} />}
-      <form className="tour-filters" action="/tour-packages" method="get" aria-label="Filter tours">
-        <div className="search-controls">
-          <label>Search tours<input name="q" type="search" maxLength={100} defaultValue={query} placeholder="Title, country, or destination" /></label>
-          <label>Country<select name="country" defaultValue={country}>
-            <option value="">All countries</option>
-            {country && !countryNames.has(country) && <option value={country}>{country}</option>}
-            {countries.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-          </select></label>
+      <form className="tour-filters" action="/tour-packages" method="get" aria-label="Filter safari packages">
+        <div className="search-controls catalogue-filters">
+          <label>Search tours<input type="search" name="q" defaultValue={q} maxLength={100} placeholder="Tour or destination" /></label>
+          <label>Country<select name="country" defaultValue={country}><option value="">All countries</option>{countries.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+          <label>Duration<select name="duration" defaultValue={duration}><option value="">Any duration</option><option value="short">1–5 days</option><option value="week">6–9 days</option><option value="long">10+ days</option></select></label>
+          <label>Experience<select name="experience" defaultValue={experience}><option value="">All experiences</option><option value="gorilla">Gorillas</option><option value="chimpanzee">Chimpanzees</option><option value="birding">Birding</option><option value="wildlife">Wildlife</option><option value="community">Community</option></select></label>
+          <label>Price per person<select name="budget" defaultValue={budget}><option value="">Any price</option><option value="under">Under USD 2,000</option><option value="middle">USD 2,000–3,999</option><option value="upper">USD 4,000+</option></select></label>
+          <label>Accommodation<select name="accommodation" defaultValue={accommodation}><option value="">Any level</option><option value="budget">Budget</option><option value="midrange">Mid-range</option><option value="luxury">Luxury</option></select></label>
         </div>
-        <div className="filter-actions"><button type="submit" className="button button-orange">Apply filters</button>{(country || query) && <Link className="text-link" href="/tour-packages">Clear filters</Link>}</div>
+        <div className="filter-actions"><button type="submit" className="button button-green">Apply filters</button>{active && <Link className="text-link" href="/tour-packages">Clear filters</Link>}</div>
       </form>
-      <p className="result-count">{filtered.length} {filtered.length === 1 ? "tour" : "tours"} found</p>
-      {tours.length > 0 && filtered.length === 0
-        ? <p className="empty-state">No tours match these filters. Try another search or <Link className="text-link" href="/contact">ask for a custom itinerary</Link>.</p>
-        : <TourGrid tours={filtered} />}
+      {!active && <PrioritySafariLinks tours={tours} />}
+      <p className="result-count">{filtered.length} {filtered.length === 1 ? "safari" : "safaris"} found</p>
+      {filtered.length ? <TourGrid tours={filtered} /> : <div className="empty-state">No safaris match these filters. <Link className="text-link" href="/tour-packages">Clear filters</Link> or <Link className="text-link" href="/contact">request a custom trip</Link>.</div>}
+      <div className="center-action"><Link className="button button-orange" href="/contact">Request a tailor-made quote</Link> <WhatsAppLink className="text-link" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp us</WhatsAppLink></div>
     </div></section>
   </main>
 }
