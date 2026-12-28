@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { PortableText } from "@portabletext/react"
 import type { Destination, Post, Tour } from "@/lib/sanity"
 import { getDestinationSlug, getSanityImageUrl } from "@/lib/sanity"
@@ -7,15 +8,20 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow?: string; t
   return <section className="page-intro"><div className="container"><span className="eyebrow">{eyebrow || "PHENOM TOURS & TRAVEL"}</span><h1>{title}</h1>{description && <p>{description}</p>}</div></section>
 }
 
-export function TourCard({ tour }: { tour: Tour }) {
-  return <article className="tour-card">
-    <Link className="card-image" href={`/tour-packages/${encodeURIComponent(tour.slug)}`} aria-label={`View ${tour.title}`}>
-      {getSanityImageUrl(tour.featuredImage) && <img src={getSanityImageUrl(tour.featuredImage, 640)} srcSet={[360, 640, 900].map(width => `${getSanityImageUrl(tour.featuredImage, width)} ${width}w`).join(", ")} sizes="(max-width: 520px) 94vw, (max-width: 780px) 46vw, 400px" alt={tour.featuredImage?.alt || tour.title} loading="lazy" />}
-
+export function TourCard({ tour, compact = false }: { tour: Tour; compact?: boolean }) {
+  return <article className={"tour-card" + (compact ? " tour-card-compact" : "")}>
+    <Link className="card-image" href={`/tour-packages/${encodeURIComponent(tour.slug)}`} aria-label={`View ${tour.title.trim()}`}>
+      {getSanityImageUrl(tour.featuredImage) && <img src={getSanityImageUrl(tour.featuredImage, 640)} srcSet={[360, 640, 900].map(width => `${getSanityImageUrl(tour.featuredImage, width)} ${width}w`).join(", ")} sizes="(max-width: 650px) 94vw, (max-width: 900px) 46vw, 400px" alt={tour.featuredImage?.alt || tour.title.trim()} loading="lazy" />}
+      {compact && <span className="card-photo-meta">{tour.duration} · {tour.country}</span>}
     </Link>
-    <div className="card-body"><p className="card-meta">{tour.duration || "Tailor-made safari"} <span>·</span> {tour.country}</p>
+    <div className="card-body">
+      {!compact && <p className="card-meta">{tour.duration || "Tailor-made safari"} · {tour.country}</p>}
       <h3><Link href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>{tour.title.trim()}</Link></h3>
-      <p>{tour.shortDescription}</p>{tour.price ? <p className="tour-price">{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</p> : null}<Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <span aria-hidden="true">→</span></Link>
+      {!compact && <p>{tour.shortDescription}</p>}
+      {tour.price ? <p className="tour-price">{tour.priceDescription?.trim() || `USD ${tour.price.toLocaleString("en-US")} per person`}</p> : null}
+      {compact && tour.price ? <small className="price-note">Listed price · confirm with our team</small> : null}
+      <Link className="text-link" href={`/tour-packages/${encodeURIComponent(tour.slug)}`}>View itinerary <ArrowRight size={16} aria-hidden="true" /></Link>
+
     </div>
   </article>
 }
@@ -30,7 +36,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
     <Link className="card-image" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`} aria-label={`Explore ${destination.country}`}>
       {getSanityImageUrl(destination.featuredImage) && <img src={getSanityImageUrl(destination.featuredImage)} alt={`${destination.country} safari landscape`} loading="lazy" />}
     </Link>
-    <div className="destination-card-copy"><p className="eyebrow">EAST AFRICA</p><h3>{destination.country}</h3><p>{destination.description}</p><Link className="text-link" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`}>Explore {destination.country} <span aria-hidden="true">→</span></Link></div>
+    <div className="destination-card-copy"><p className="eyebrow">EAST AFRICA</p><h3>{destination.country}</h3><p>{destination.description}</p><Link className="text-link" href={`/destinations/${encodeURIComponent(getDestinationSlug(destination))}`}>Explore {destination.country} <ArrowRight size={16} aria-hidden="true" /></Link></div>
   </article>
 }
 
@@ -39,7 +45,7 @@ export function PostCard({ post }: { post: Post }) {
     <Link className="card-image" href={`/blog/${encodeURIComponent(post.slug)}`} aria-label={`Read ${post.title}`}>
       {getSanityImageUrl(post.featuredImage) && <img src={getSanityImageUrl(post.featuredImage)} alt={post.featuredImage?.alt || post.title} loading="lazy" />}
     </Link>
-    <div className="card-body"><p className="card-meta">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "PHENOM TRAVEL JOURNAL"}</p><h2><Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.title}</Link></h2><p>{post.excerpt}</p><Link className="text-link" href={`/blog/${encodeURIComponent(post.slug)}`}>Read article <span aria-hidden="true">→</span></Link></div>
+    <div className="card-body"><p className="card-meta">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "PHENOM BLOG"}</p><h2><Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.title}</Link></h2><p>{post.excerpt}</p><Link className="text-link" href={`/blog/${encodeURIComponent(post.slug)}`}>Read article <ArrowRight size={16} aria-hidden="true" /></Link></div>
   </article>
 }
 
