@@ -1,3 +1,4 @@
+import { destinationSearch, searchMetadata } from "@/lib/search-metadata"
 import { PrioritySafariLinks } from "@/components/priority-safari-links"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -15,12 +16,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const destination = (await getDestinations({ requireAvailable: true })).find(item => getDestinationSlug(item) === slug)
   if (!destination) return { title: "East Africa Destination" }
   const name = destination.country.trim()
-  return {
-    title: `${name} Safaris`,
-    description: `Explore ${name} with Phenom Tours & Travel. Discover safari experiences and plan a trip around your dates, interests and preferred pace.`,
-    alternates: { canonical: `/destinations/${encodeURIComponent(slug)}` },
-    openGraph: { images: getSanityImageUrl(destination.featuredImage) ? [getSanityImageUrl(destination.featuredImage)!] : [] },
-  }
+  const search = destinationSearch[name.toLowerCase()]
+  return searchMetadata({
+    title: search?.title || `${name} Safaris`,
+    description: search?.description || `Explore ${name} with Phenom Tours & Travel. Plan a personalised safari around your dates and interests.`,
+    path: `/destinations/${encodeURIComponent(slug)}`,
+    image: getSanityImageUrl(destination.featuredImage),
+  })
 }
 
 export default async function DestinationDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,7 +49,8 @@ export default async function DestinationDetailPage({ params }: { params: Promis
             <span className="eyebrow">DISCOVER {name.toUpperCase()}</span>
             <h2>Travel deeper into {name}</h2>
             <p>{destination.description || `Plan a personal journey through ${name} with Phenom Tours & Travel.`}</p>
-            <p>Our team can help shape your route, accommodation and activities around your travel dates, group size and interests.</p>
+            <p>{destinationSearch[name.toLowerCase()]?.planning || "Our team can help shape your route, accommodation and activities around your travel dates, group size and interests."}</p>
+            <p><Link className="text-link" href="/guides/planning-an-east-africa-safari-from-abroad">Read our guide to planning from abroad <span aria-hidden="true">→</span></Link></p>
             <Link className="button button-orange" href={`/contact?destination=${encodeURIComponent(name)}`}>Plan a {name} safari</Link>
           </div>
         </div>

@@ -60,5 +60,6 @@ export const structure: StructureResolver = S =>
             )),
         ),
       S.divider(),
-      ...S.documentTypeListItems().filter(item => !["destination", "tour"].includes(item.getId() ?? "")),
+      S.listItem().id("safari-faqs").title("Safari FAQs").child(S.document().schemaType("faqCollection").documentId("safari-faqs").title("Safari FAQs")),
+      ...S.documentTypeListItems().filter(item => !["destination", "tour", "faqCollection"].includes(item.getId() ?? "")),
     ]);

@@ -7,6 +7,10 @@ export default defineType({name:"siteSettings",title:"Site Settings",type:"docum
  defineField({name:"about",title:"About content",type:"array",of:[defineArrayMember({type:"block"})]}),
  defineField({name:"seoTitle",title:"SEO title",type:"string"}),
  defineField({name:"seoDescription",title:"SEO description",type:"text",rows:3}),
+ defineField({name:"heroBackgroundMode",title:"Homepage hero background",type:"string",initialValue:"image",options:{list:[{title:"Image",value:"image"},{title:"Video",value:"video"}],layout:"radio"}}),
+ defineField({name:"heroBackgroundImage",title:"Homepage hero image",type:"image",options:{hotspot:true}}),
+ defineField({name:"heroBackgroundVideo",title:"Homepage hero video",type:"file",options:{accept:"video/*"},hidden:({document})=>document?.heroBackgroundMode!=="video",description:"Muted, looping background video. Add a poster for visitors who prefer reduced motion."}),
+ defineField({name:"heroVideoPoster",title:"Hero video poster",type:"image",options:{hotspot:true},hidden:({document})=>document?.heroBackgroundMode!=="video"}),
  defineField({name:"seoImage",title:"SEO image",type:"image"})
  ,defineField({name:"reviewProfiles",title:"Verified review summaries",type:"array",of:[defineArrayMember({type:"object",fields:[
   defineField({name:"source",title:"Platform",type:"string",options:{list:["Google","Tripadvisor"]}}),

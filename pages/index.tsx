@@ -1,13 +1,15 @@
+import { HeroMedia } from "@/components/hero-media"
 import Head from "next/head"
 import type { InferGetStaticPropsType } from "next"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ArrowUpRight, Binoculars, Compass, Leaf, PawPrint } from "lucide-react"
-import { getDestinations, getDestinationSlug, getGallery, getPosts, getTours, getSanityImageUrl, getReviewContent } from "@/lib/sanity"
+import { ArrowDown, ArrowRight, ArrowUpRight, Binoculars, Compass, Leaf, PawPrint, UsersRound } from "lucide-react"
+import { getDestinations, getDestinationSlug, getGallery, getPosts, getTours, getSanityImageUrl, getReviewContent, getSiteSettings, getSafariFaqs } from "@/lib/sanity"
 import { TourCard, PostCard } from "@/components/content"
 import { WhatsAppLink } from "@/components/whatsapp-link"
 import { ReviewStrip, TravellerReviews } from "@/components/traveller-reviews"
 import { SafariFaqs } from "@/components/safari-faqs"
 import { homeCopy } from "@/lib/home-copy"
+import { InternationalSafariPlanning } from "@/components/international-safari-planning"
 
 const countryOrder = ["Uganda", "Rwanda", "Kenya", "Tanzania"]
 const featuredSlugs = [
@@ -17,10 +19,10 @@ const featuredSlugs = [
   "4-day-uganda-gorilla-and-birding-escape",
 ]
 const quickLinks = [
-  { label: "Gorilla trekking", href: "/experiences/gorilla-trekking-uganda", icon: PawPrint },
-  { label: "Wildlife safaris", href: "/experiences/uganda-wildlife-safaris", icon: Compass },
-  { label: "Birding adventures", href: "/experiences/uganda-birding-safaris", icon: Binoculars },
-  { label: "East Africa destinations", href: "/destinations", icon: Leaf },
+  { label: "Primates", href: "/experiences/gorilla-trekking-uganda", icon: PawPrint },
+  { label: "Wildlife", href: "/experiences/uganda-wildlife-safaris", icon: Compass },
+  { label: "Birding", href: "/experiences/uganda-birding-safaris", icon: Binoculars },
+  { label: "Community", href: "/experiences/uganda-community-safaris", icon: UsersRound },
 ]
 const countryDescriptions: Record<string, string> = {
   Uganda: "Gorilla forests, shoebills and Nile-side wildlife.",
@@ -30,7 +32,7 @@ const countryDescriptions: Record<string, string> = {
 }
 
 export async function getStaticProps() {
-  const [tours, destinations, posts, gallery, reviewContent] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery(), getReviewContent()])
+  const [tours, destinations, posts, gallery, reviewContent, settings, faqs] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery(), getReviewContent(), getSiteSettings(), getSafariFaqs()])
   const orderedTours = [...featuredSlugs.map(slug => tours.find(tour => tour.slug === slug)).filter(tour => !!tour), ...tours.filter(tour => !featuredSlugs.includes(tour.slug))].slice(0, 4)
   const selectedPosts = [
     "uganda-safari-cost-budget-mid-range-and-luxury-explained",
@@ -39,6 +41,11 @@ export async function getStaticProps() {
   ].map(slug => posts.find(post => post.slug === slug)).filter(post => !!post)
   return { props: {
     reviewContent,
+    faqs,
+    hero: {
+      imageUrl: (settings?.heroBackgroundMode === "video" ? settings.heroVideoPoster?.url : undefined) || settings?.heroBackgroundImage?.url || null,
+      videoUrl: settings?.heroBackgroundMode === "video" ? settings.heroBackgroundVideo?.asset?.url || null : null,
+    },
     tours: orderedTours.map(({ _id, title, slug, country, duration, price, priceDescription, shortDescription, featuredImage }) => ({ _id, title, slug, country, duration, price: price ?? null, priceDescription: priceDescription ?? null, shortDescription: shortDescription ?? null, featuredImage: featuredImage ?? null })),
     destinations: destinations.sort((a, b) => countryOrder.indexOf(a.country.trim()) - countryOrder.indexOf(b.country.trim())).map(item => ({ _id: item._id, country: item.country, slug: getDestinationSlug(item), image: item.featuredImage ?? null })),
     posts: selectedPosts.map(({ _id, title, slug, excerpt, publishedAt, featuredImage }) => ({ _id, title, slug, excerpt: excerpt ?? null, publishedAt: publishedAt ?? null, featuredImage: featuredImage ?? null })),
@@ -46,14 +53,16 @@ export async function getStaticProps() {
   }, revalidate: 60 }
 }
 
-export default function HomePage({ tours, destinations, posts, gallery, reviewContent }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function HomePage({ tours, destinations, posts, gallery, reviewContent, hero, faqs }: InferGetStaticPropsType<typeof getStaticProps>) {
   const photo = (pattern: RegExp) => gallery.find(item => pattern.test(item.title))?.image
   const experienceCards = [
     { title: "Gorilla trekking", text: "Explore the forests of Bwindi.", image: photo(/silverback gorilla|gorilla trekking/i), href: "/experiences/gorilla-trekking-uganda" },
     { title: "Birding at Mabamba", text: "Look for the remarkable shoebill.", image: photo(/shoebill in mabamba/i), href: "/experiences/uganda-birding-safaris" },
+    { title: "Wildlife safaris", text: "Explore Uganda’s national parks.", image: photo(/murchison falls|wildlife|elephants/i), href: "/experiences/uganda-wildlife-safaris" },
+    { title: "Community experiences", text: "Meet local hosts and discover traditions.", image: photo(/community|cultural|bigodi/i), href: "/experiences/uganda-community-safaris" },
   ]
   const teamImage = photo(/group safari/i) || photo(/murchison falls and the river nile/i)
-  const schema = { "@context": "https://schema.org", "@type": "TravelAgency", name: "Phenom Tours & Travel", url: "https://phenomtoursandtravel.net", telephone: "+256764388326", email: "info@phenomtoursandtravel.com", address: { "@type": "PostalAddress", addressLocality: "Matugga", addressCountry: "UG" } }
+  const schema = { "@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://phenomtoursandtravel.net/#travel-agency", name: "Phenom Tours & Travel", description: "Uganda-based operator planning personalised budget, mid-range and luxury East Africa safaris, including gorilla trekking, birding, wildlife and community experiences.", areaServed: ["Uganda", "Rwanda", "Kenya", "Tanzania"], url: "https://phenomtoursandtravel.net", telephone: "+256764388326", email: "info@phenomtoursandtravel.com", address: { "@type": "PostalAddress", addressLocality: "Matugga", addressCountry: "UG" } }
   return <>
     <Head>
       <title>{homeCopy.title}</title>
@@ -75,7 +84,7 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
     </Head>
     <main className="home-page">
       <section className="home-hero" aria-label="Discover the Wonders of Uganda and East Africa">
-        <img className="home-hero-image" src="/media/safari-hero.jpg" alt="" fetchPriority="high" width={1536} height={864} />
+        <HeroMedia imageUrl={hero.imageUrl || undefined} videoUrl={hero.videoUrl || undefined} />
         <div className="home-hero-wash" />
         <div className="home-hero-content">
           <span className="hero-label">{homeCopy.eyebrow}</span>
@@ -116,7 +125,7 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
       </section>
       <section className="section home-experiences">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">SIGNATURE EXPERIENCES</span><h2>Meet Uganda’s wild side</h2><p>Explore the encounters that make a Ugandan safari special.</p></div><Link className="text-link" href="/experiences">All experiences <ArrowRight size={16} /></Link></div>
+          <div className="section-heading"><div><span className="eyebrow">SIGNATURE EXPERIENCES</span><h2>Explore our safari experiences</h2><p>Discover birding, primates, wildlife and locally hosted community experiences.</p></div><Link className="text-link" href="/experiences">All experiences <ArrowRight size={16} /></Link></div>
           <div className="experience-grid">{experienceCards.map(item => <Link className="experience-card" href={item.href} key={item.title}>
             {item.image?.url && <img src={getSanityImageUrl(item.image, 1000)} alt="" loading="lazy" />}
             <span><strong>{item.title}</strong><small>{item.text}</small></span><ArrowRight size={20} aria-hidden="true" />
@@ -130,10 +139,11 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
           <Link className="text-link" href="/about">Meet Phenom <ArrowRight size={16} /></Link>
         </div>
       </section>
+      <InternationalSafariPlanning />
       <TravellerReviews reviews={reviewContent.reviews} />
       <section className="section home-faq"><div className="container">
         <div className="section-heading"><div><span className="eyebrow">SAFARI PLANNING</span><h2>Frequently Asked Questions</h2></div><Link className="text-link" href="/faq">All FAQs <ArrowRight size={16} /></Link></div>
-        <SafariFaqs limit={3} />
+        <SafariFaqs items={faqs} limit={8} />
         <Link className="text-link accommodation-link" href="/accommodation">Explore safari accommodation <ArrowRight size={16} /></Link>
       </div></section>
       {posts.length > 0 && <section className="section home-journal"><div className="container">

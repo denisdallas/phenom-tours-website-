@@ -1,3 +1,4 @@
+import { ReviewLinks } from "@/components/review-links"
 import Link from "next/link"
 import { PageIntro } from "@/components/content"
 
@@ -36,6 +37,7 @@ export default function AboutPage() {
             <p>We aim to make every journey enriching for our guests and respectful of the communities, wildlife and landscapes that make East Africa so special.</p>
             <p>Explore our <Link className="text-link" href="/destinations">East African destinations</Link> or browse <Link className="text-link" href="/tour-packages">safari packages</Link> to find a starting point for your trip.</p>
             <Link className="button button-orange" href="/contact">Tell us about your safari</Link>
+            <h3>Traveller reviews</h3><ReviewLinks />
           </section>
         </div>
       </section>
