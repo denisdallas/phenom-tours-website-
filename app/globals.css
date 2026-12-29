@@ -480,3 +480,14 @@ body{background:#fff}
 .international-step p{margin:0;line-height:1.55}
 .international-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 @media(max-width:700px){.international-steps{grid-template-columns:1fr;gap:10px}.international-step{padding:16px}.international-actions{align-items:flex-start;flex-direction:column}}
+
+.site-footer a:not(.brand):focus-visible,.site-footer a:not(.brand):active{
+  color:#17251a;background:var(--orange);box-shadow:0 0 0 4px var(--orange);text-decoration:none;border-radius:4px
+}
+.site-footer a:not(.brand):focus-visible{outline:2px solid #fff;outline-offset:6px}
+@media(hover:hover){
+  .site-footer a:not(.brand):hover{
+    color:#17251a;background:var(--orange);box-shadow:0 0 0 4px var(--orange);text-decoration:none;border-radius:4px
+  }
+}
+.site-footer .footer-social a:hover,.site-footer .footer-social a:focus-visible,.site-footer .footer-social a:active{border-radius:20px}
