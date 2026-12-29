@@ -1,3 +1,4 @@
+import { SafariFaqs } from "@/components/safari-faqs"
 import { PrintItinerary } from "@/components/print-itinerary"
 import { prioritySafaris } from "@/lib/priority-safaris"
 import { WhatsAppLink } from "@/components/whatsapp-link"
@@ -5,7 +6,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { PageIntro, PortableBody, TourGrid } from "@/components/content"
-import { getSanityImageUrl, getTours } from "@/lib/sanity"
+import { getSanityImageUrl, getTours, getSafariFaqs } from "@/lib/sanity"
 
 export async function generateStaticParams() {
   const tours = await getTours({ requireAvailable: true })
@@ -37,6 +38,9 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
   const opening = priority?.opening || tour.shortDescription
   const related = tours.filter(item => item.slug !== slug && item.country === tour.country).slice(0, 3)
   const image = getSanityImageUrl(tour.featuredImage, 1600)
+  const allFaqs = await getSafariFaqs()
+  const isPrimate = /gorilla|chimpanzee|primate/i.test(tour.title)
+  const relevantFaqs = [...allFaqs.filter(item => isPrimate && /permit/i.test(item.question)), ...allFaqs.filter(item => !isPrimate && /wildlife|birdwatching/i.test(tour.title) && /sightings|shoebill/i.test(item.question)), ...allFaqs.filter(item => /customise|accommodation|cost|book a safari/i.test(item.question))].slice(0, 4)
 
   return (
     <main>
@@ -87,6 +91,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
         </div></section> : null}
       </div>
 
+      {relevantFaqs.length > 0 && <section className="section"><div className="container"><h2>Questions about this safari</h2><SafariFaqs items={relevantFaqs} /><Link className="text-link" href="/faq">View all FAQs</Link></div></section>}
       {related.length > 0 && <section className="section section-soft"><div className="container"><div className="section-heading"><div><span className="eyebrow">MORE TO EXPLORE</span><h2>More {tour.country} Safaris</h2></div></div><TourGrid tours={related} /></div></section>}
     </main>
   )

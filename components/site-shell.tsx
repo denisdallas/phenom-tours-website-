@@ -1,5 +1,6 @@
 "use client"
 
+import { ReviewLinks } from "@/components/review-links"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, ChevronDown, Menu, MessageCircle, X, Music2 } from "lucide-react"
@@ -105,6 +106,7 @@ export function SiteFooter() {
         <div><h2>Explore</h2><Link href="/destinations">Destinations</Link><Link href="/tour-packages">Tour packages</Link><Link href="/gallery">Gallery</Link><Link href="/search">Search tours</Link></div>
         <div><h2>Company</h2><Link href="/about">About us</Link><Link href="/blog">Blog</Link><Link href="/faq">FAQs</Link><Link href="/accommodation">Accommodation</Link><Link href="/contact">Contact</Link><Link href="/booking-terms-and-conditions">Booking terms</Link><Link href="/privacy-policy">Privacy policy</Link></div>
         <div><h2>Get in touch</h2><a href="tel:+256764388326">+256 764 388 326</a><a href="mailto:info@phenomtoursandtravel.com">info@phenomtoursandtravel.com</a><WhatsAppLink href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp us</WhatsAppLink><p>Matugga, Uganda</p>
+          <ReviewLinks />
           <div className="footer-social" aria-label="Social media">
             <a href="https://www.instagram.com/phenomtours?igsh=b3o2cGEzdzdkeXo5" target="_blank" rel="noreferrer" aria-label="Follow Phenom Tours on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg><span>Instagram</span></a>
             <a href="https://www.facebook.com/share/18mCZoTWKx/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Follow Phenom Tours on Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.1v3h2.7v8h3.4Z" /></svg><span>Facebook</span></a>

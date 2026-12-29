@@ -183,3 +183,14 @@ export function getSanityImageUrl(image?: ImageAsset, width = 1200) {
   if (!image?.url) return undefined
   return `${image.url}?w=${width}&auto=format`
 }
+
+
+export async function getSafariFaqs(): Promise<import("./faqs").SafariFaq[]> {
+  const { safariFaqs } = await import("./faqs")
+  try {
+    const items = await query<import("./faqs").SafariFaq[] | null>(`*[_type == "faqCollection" && _id == "safari-faqs"][0].items[]{_key, category, question, answer, link}`)
+    return items?.filter(item => item.question && item.answer) || safariFaqs
+  } catch {
+    return safariFaqs
+  }
+}
