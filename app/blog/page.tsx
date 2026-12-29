@@ -12,12 +12,7 @@ export const metadata = {
 
 export default async function BlogPage() {
   const posts = await getPosts()
-  const priorities = [
-    "uganda-safari-cost-budget-mid-range-and-luxury-explained",
-    "shoebill-birdwatching-at-mabamba-what-to-expect",
-    "how-many-days-do-you-need-for-a-uganda-safari.",
-  ]
-  const ordered = [...priorities.map(slug => posts.find(post => post.slug === slug)).filter(post => !!post), ...posts.filter(post => !priorities.includes(post.slug))]
+  const ordered = posts.filter(post => post.publishedAt && Date.parse(post.publishedAt) <= Date.now())
   return <main>
     <PageIntro eyebrow="THE BLOG" title="Notes from East Africa" description="Practical advice and local insight for planning a safari, from permits and costs to choosing your route." />
     <section className="content-section"><div className="container">
@@ -27,7 +22,7 @@ export default async function BlogPage() {
       </Link>)}</div>
       <div className="section-heading journal-heading"><div><span className="eyebrow">THE BLOG</span><h2>Explore travel stories</h2></div></div>
       <div className="post-grid">{ordered.map(post => <PostCard key={post._id} post={post} />)}</div>
-      {!posts.length && <div className="empty-state">Explore our <Link className="text-link" href="/tour-packages">safari packages</Link> while new stories are being prepared.</div>}
+      {!ordered.length && <div className="empty-state">Explore our <Link className="text-link" href="/tour-packages">safari packages</Link> while new stories are being prepared.</div>}
     </div></section>
   </main>
 }
