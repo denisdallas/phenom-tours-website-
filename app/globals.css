@@ -449,7 +449,7 @@ body{background:#fff}
 .team-section,.section-soft{background:var(--green-tint)}
 .home-hero h1,.home-hero .hero-label{color:#fff;text-shadow:0 1px 3px #000c,0 2px 9px #0008}
 .home-hero h1 .hero-highlight{color:var(--orange);text-shadow:0 1px 3px #000c,0 2px 9px #0008}
-body:has(.home-page) .site-header .brand{background:#fff;border-radius:6px;padding:5px 8px}
+body:has(.home-page) .site-header .brand img{filter:drop-shadow(0 0 1px #fff9) drop-shadow(0 1px 2px #0008)}
 body:has(.home-page) .site-header .menu-toggle{color:#fff;border-color:#ffffffaa;background:#0004}
 .home-hero .button-hero-outline{background:#0004;color:#fff;border-color:var(--orange)}
 .home-hero .button-hero-outline:hover,.home-hero .button-hero-outline:focus-visible{background:var(--orange);color:#17251a}
@@ -498,3 +498,4 @@ body:has(.home-page) .site-header .menu-toggle{color:#fff;border-color:#ffffffaa
   }
 }
 .site-footer .footer-social a:hover,.site-footer .footer-social a:focus-visible,.site-footer .footer-social a:active{border-radius:20px}
+
