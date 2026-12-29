@@ -443,7 +443,13 @@ body{background:#fff}
 
 
 /* Brand and content refinements */
-:root{--forest:#237a38;--deep:#164522}
+:root{--forest:#39804a;--deep:#306b3e;--green-panel:#397c47;--green-tint:#f1f6ef}
+.site-footer,.closing-cta,.section-green{background:var(--green-panel)}
+.site-footer,.footer-grid a,.footer-grid span,.footer-grid p,.site-footer .review-links a{color:#fff}
+.footer-bottom,.closing-inner p{color:#f1f6f0}
+.team-section,.section-soft{background:var(--green-tint)}
+.home-hero h1{color:var(--deep)}
+.home-hero .hero-label{color:var(--deep)}
 .home-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 66%;z-index:-2;opacity:0;transition:opacity .35s ease}
 .home-hero-video.is-playing{opacity:1}
 .home-hero-wash{background:linear-gradient(180deg,#fff1dfb8 0%,#fff1dfad 36%,#fff1df54 58%,transparent 76%,#14281840 100%)}
