@@ -9,6 +9,7 @@ import { WhatsAppLink } from "@/components/whatsapp-link"
 import { ReviewStrip, TravellerReviews } from "@/components/traveller-reviews"
 import { SafariFaqs } from "@/components/safari-faqs"
 import { homeCopy } from "@/lib/home-copy"
+import { InternationalSafariPlanning } from "@/components/international-safari-planning"
 
 const countryOrder = ["Uganda", "Rwanda", "Kenya", "Tanzania"]
 const featuredSlugs = [
@@ -61,7 +62,7 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
     { title: "Community experiences", text: "Meet local hosts and discover traditions.", image: photo(/community|cultural|bigodi/i), href: "/experiences/uganda-community-safaris" },
   ]
   const teamImage = photo(/group safari/i) || photo(/murchison falls and the river nile/i)
-  const schema = { "@context": "https://schema.org", "@type": "TravelAgency", name: "Phenom Tours & Travel", url: "https://phenomtoursandtravel.net", telephone: "+256764388326", email: "info@phenomtoursandtravel.com", address: { "@type": "PostalAddress", addressLocality: "Matugga", addressCountry: "UG" } }
+  const schema = { "@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://phenomtoursandtravel.net/#travel-agency", name: "Phenom Tours & Travel", description: "Uganda-based operator planning personalised budget, mid-range and luxury East Africa safaris, including gorilla trekking, birding, wildlife and community experiences.", areaServed: ["Uganda", "Rwanda", "Kenya", "Tanzania"], url: "https://phenomtoursandtravel.net", telephone: "+256764388326", email: "info@phenomtoursandtravel.com", address: { "@type": "PostalAddress", addressLocality: "Matugga", addressCountry: "UG" } }
   return <>
     <Head>
       <title>{homeCopy.title}</title>
@@ -138,6 +139,7 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
           <Link className="text-link" href="/about">Meet Phenom <ArrowRight size={16} /></Link>
         </div>
       </section>
+      <InternationalSafariPlanning />
       <TravellerReviews reviews={reviewContent.reviews} />
       <section className="section home-faq"><div className="container">
         <div className="section-heading"><div><span className="eyebrow">SAFARI PLANNING</span><h2>Frequently Asked Questions</h2></div><Link className="text-link" href="/faq">All FAQs <ArrowRight size={16} /></Link></div>

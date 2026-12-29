@@ -48,6 +48,7 @@ export default async function TourPackagesPage({ searchParams }: { searchParams:
       {!active && <PrioritySafariLinks tours={tours} />}
       <p className="result-count">{filtered.length} {filtered.length === 1 ? "safari" : "safaris"} found</p>
       {filtered.length ? <TourGrid tours={filtered} /> : <div className="empty-state">No safaris match these filters. <Link className="text-link" href="/tour-packages">Clear filters</Link> or <Link className="text-link" href="/contact">request a custom trip</Link>.</div>}
+      <p><Link className="text-link" href="/guides/planning-an-east-africa-safari-from-abroad">Planning from abroad? Read our safari guide <span aria-hidden="true">→</span></Link></p>
       <div className="center-action"><Link className="button button-orange" href="/contact">Request a tailor-made quote</Link> <WhatsAppLink className="text-link" href="https://wa.me/256764388326" target="_blank" rel="noreferrer">WhatsApp us</WhatsAppLink></div>
     </div></section>
   </main>

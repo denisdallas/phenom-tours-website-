@@ -1,5 +1,6 @@
 import { SafariFaqs } from "@/components/safari-faqs"
 import { PrintItinerary } from "@/components/print-itinerary"
+import { searchMetadata } from "@/lib/search-metadata"
 import { prioritySafaris } from "@/lib/priority-safaris"
 import { WhatsAppLink } from "@/components/whatsapp-link"
 import type { Metadata } from "next"
@@ -20,12 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const priority = prioritySafaris[tour.slug]
   const image = getSanityImageUrl(tour.featuredImage)
-  return {
-    title: priority?.title || tour.seoTitle || tour.title.trim(),
-    description: priority?.opening || tour.seoDescription || tour.shortDescription,
-    alternates: { canonical: `/tour-packages/${encodeURIComponent(slug)}` },
-    openGraph: { images: image ? [image] : [] },
-  }
+  const title = priority?.title || tour.seoTitle || tour.title.trim()
+  const description = tour.seoDescription || tour.shortDescription || priority?.opening || `Explore ${title} with Phenom Tours & Travel and request a personalised safari quote.`
+  return searchMetadata({ title, description, path: `/tour-packages/${encodeURIComponent(slug)}`, image })
 }
 
 export default async function TourDetailPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -6,7 +6,6 @@ export const siteMetadata = {
   title: { default: homeCopy.title, template: "%s | Phenom Tours & Travel" },
   description: homeCopy.description,
   applicationName: "Phenom Tours & Travel",
-  keywords: ["Uganda safari", "Uganda birding", "gorilla trekking Uganda", "East Africa tours", "Phenom Tours and Travel"],
   authors: [{ name: "Phenom Tours & Travel" }],
   creator: "Phenom Tours & Travel",
   publisher: "Phenom Tours & Travel",

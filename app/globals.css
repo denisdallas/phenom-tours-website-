@@ -464,3 +464,13 @@ body{background:#fff}
  .faq-tools{display:grid;grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.home-hero-video{transition:none}}
+
+
+.international-planning{background:#fff}
+.international-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.international-step{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fffaf5}
+.international-step svg{color:var(--orange,#fc6105)}
+.international-step h3{margin:10px 0 6px;color:var(--ink)}
+.international-step p{margin:0;line-height:1.55}
+.international-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+@media(max-width:700px){.international-steps{grid-template-columns:1fr;gap:10px}.international-step{padding:16px}.international-actions{align-items:flex-start;flex-direction:column}}

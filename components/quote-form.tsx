@@ -32,7 +32,7 @@ export function QuoteForm({ initialTour = "", initialDestination = "" }: { initi
       ["destination", "Destination"], ["preferred_tour", "Safari"], ["date_preference", "Date preference"],
       ["travel_month", "Travel month"], ["start_date", "Start date"], ["end_date", "End date"],
       ["preferred_duration", "Duration"], ["approximate_budget", "Budget per person"],
-      ["accommodation", "Accommodation"], ["phone", "Phone"], ["contact_method", "Preferred contact"], ["message", "Message"],
+      ["accommodation", "Accommodation"], ["country_of_residence", "Country or region"], ["quote_currency", "Preferred quote currency"], ["phone", "Phone"], ["contact_method", "Preferred contact"], ["message", "Message"],
     ]
     setFallbackText("Safari enquiry\n" + fields.map(([name, label]) => {
       const value = String(data.get(name) || "").trim()
@@ -105,6 +105,8 @@ export function QuoteForm({ initialTour = "", initialDestination = "" }: { initi
       <label>Preferred duration<input name="preferred_duration" placeholder="Optional, e.g. 7 days" maxLength={60} /></label>
       <label>Budget per person (USD)<input name="approximate_budget" placeholder="Optional" maxLength={80} /></label>
       <label>Accommodation<select name="accommodation" defaultValue="No preference"><option>No preference</option><option>Budget</option><option>Mid-range</option><option>Luxury</option></select></label>
+      <label>Country or region of residence (optional)<input name="country_of_residence" autoComplete="country-name" maxLength={100} placeholder="e.g. United Kingdom" /></label>
+      <label>Preferred quote currency<select name="quote_currency" defaultValue="USD"><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British pound</option><option value="AUD">AUD — Australian dollar</option><option value="CAD">CAD — Canadian dollar</option><option value="Other">Other / please advise</option></select></label>
       <label>Preferred contact<select name="contact_method" value={contactMethod} onChange={event => setContactMethod(event.target.value)}><option>Email</option><option>WhatsApp</option><option>Phone</option></select></label>
       <label>WhatsApp or phone{contactMethod !== "Email" ? " *" : " (optional)"}<input name="phone" type="tel" autoComplete="tel" maxLength={40} required={contactMethod !== "Email"} /></label>
       <label className="form-span">Interests and message<textarea name="message" rows={4} maxLength={2000} placeholder="Tell us about the experiences you’re interested in" /></label>

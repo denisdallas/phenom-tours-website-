@@ -21,4 +21,16 @@ export const planningGuides = [
       { title: "Allow for changes", text: "Your confirmed permits and lodge availability may affect the order of the route. Tell the team your arrival and departure plans so they can suggest a practical schedule." },
     ],
   },
+  {
+    slug: "planning-an-east-africa-safari-from-abroad",
+    title: "Planning a private East Africa safari from abroad",
+    description: "A practical guide to routes, budgets, permits and quotes for international travellers planning a Uganda or East Africa safari.",
+    sections: [
+      { title: "Choose your experiences and countries", text: "Start with the encounters you most want. Uganda gorilla trekking and chimpanzee tracking can be combined with birding and African wildlife safaris. For community and cultural safaris, ask about locally hosted visits along your route. If you want to combine countries, allow time for border crossings or flights and check entry requirements with the relevant authorities." },
+      { title: "Share your arrival and departure plans", text: "Tell your operator your likely arrival airport, travel window, group size and whether your flights are booked. You can start with flexible dates. Ask where your guide will meet you and whether airport transfers are included." },
+      { title: "Choose a budget and accommodation style", text: "Budget, mid-range and luxury African safaris can differ in lodge amenities, transport and included activities. Share a budget per person if you have one and clarify the currency. Ask for a private itinerary that matches your priorities." },
+      { title: "Check permits and what the quote includes", text: "For gorilla or chimpanzee trekking, ask about permit availability for your dates before making non-refundable plans. Request a written quote showing the currency, price basis, accommodation, meals, guiding, transport, permits and any exclusions." },
+      { title: "Confirm before booking", text: "Ask your operator to confirm availability, deposit and cancellation terms, and payment instructions in writing. If you prefer a quote in a particular currency, mention it in your enquiry and ask which currencies and payment options are available." },
+    ],
+  },
 ] as const
