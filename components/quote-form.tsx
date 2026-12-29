@@ -43,9 +43,24 @@ export function QuoteForm({ initialTour = "", initialDestination = "" }: { initi
     setStatus("sending")
     setMessage("Sending your enquiry…")
     try {
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data })
-      const result: { success?: boolean } = await response.json()
-      if (!response.ok || result.success !== true) throw new Error("Submission was not accepted")
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(data.entries())),
+      })
+      const result: { success?: boolean; message?: string; body?: { message?: string } } = await response.json()
+      if (!response.ok || result.success !== true) {
+        const reason = (result.message || result.body?.message || "").toLowerCase()
+        setStatus("error")
+        if (response.status === 429 || /too many|rate limit/.test(reason)) {
+          setMessage("The email service is temporarily busy. Please try again later or use the links below.")
+        } else if (/access key|invalid key|key not found/.test(reason)) {
+          setMessage("The email service couldn’t accept this form configuration. Please use the links below while our team checks it.")
+        } else {
+          setMessage("The email service didn’t accept this enquiry. Please use the links below or try again. Reference W3F-" + response.status + ".")
+        }
+        return
+      }
       form.reset()
       setDatePreference("Flexible")
       setContactMethod("Email")
