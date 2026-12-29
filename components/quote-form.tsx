@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { trackEnquiry } from "@/lib/enquiry-analytics"
 
-const WEB3FORMS_ACCESS_KEY = "e4f7625d-5940-462d-ab14-93a32a40e22d"
+const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || ""
 type Status = "idle" | "sending" | "success" | "error"
 
 export function QuoteForm({ initialTour = "", initialDestination = "" }: { initialTour?: string; initialDestination?: string }) {
@@ -38,6 +38,11 @@ export function QuoteForm({ initialTour = "", initialDestination = "" }: { initi
       const value = String(data.get(name) || "").trim()
       return value ? label + ": " + value : ""
     }).filter(Boolean).join("\n"))
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus("error")
+      setMessage("Online submission is currently unavailable. Please email us or use WhatsApp using the links below.")
+      return
+    }
     data.append("access_key", WEB3FORMS_ACCESS_KEY)
     data.append("subject", "New safari enquiry from the Phenom Tours website")
     setStatus("sending")
