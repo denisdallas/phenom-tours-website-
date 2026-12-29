@@ -93,8 +93,8 @@ export async function getTours({ requireAvailable = false }: ContentOptions = {}
 
 export async function getPosts({ requireAvailable = false }: ContentOptions = {}): Promise<Post[]> {
   try {
-    return await query<Post[]>(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
-      _id, title, "slug": slug.current, excerpt, category, publishedAt, body,
+    return await query<Post[]>(`*[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc, _createdAt desc) {
+      _id, title, "slug": slug.current, excerpt, category, "publishedAt": coalesce(publishedAt, _createdAt), body,
       seoTitle, seoDescription, "featuredImage": {"url": featuredImage.asset->url, "alt": title}, "author": author->{name}
     }`)
   } catch (error) {

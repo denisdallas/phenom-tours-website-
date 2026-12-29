@@ -34,11 +34,9 @@ const countryDescriptions: Record<string, string> = {
 export async function getStaticProps() {
   const [tours, destinations, posts, gallery, reviewContent, settings, faqs] = await Promise.all([getTours(), getDestinations(), getPosts(), getGallery(), getReviewContent(), getSiteSettings(), getSafariFaqs()])
   const orderedTours = [...featuredSlugs.map(slug => tours.find(tour => tour.slug === slug)).filter(tour => !!tour), ...tours.filter(tour => !featuredSlugs.includes(tour.slug))].slice(0, 4)
-  const selectedPosts = [
-    "uganda-safari-cost-budget-mid-range-and-luxury-explained",
-    "shoebill-birdwatching-at-mabamba-what-to-expect",
-    "how-many-days-do-you-need-for-a-uganda-safari.",
-  ].map(slug => posts.find(post => post.slug === slug)).filter(post => !!post)
+  const selectedPosts = posts
+    .filter(post => post.publishedAt && Date.parse(post.publishedAt) <= Date.now())
+    .slice(0, 3)
   return { props: {
     reviewContent,
     faqs,
@@ -147,7 +145,7 @@ export default function HomePage({ tours, destinations, posts, gallery, reviewCo
         <Link className="text-link accommodation-link" href="/accommodation">Explore safari accommodation <ArrowRight size={16} /></Link>
       </div></section>
       {posts.length > 0 && <section className="section home-journal"><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">THE BLOG</span><h2>Plan with local insight</h2></div><Link className="text-link" href="/blog">Read the blog <ArrowRight size={16} /></Link></div>
+        <div className="section-heading"><div><span className="eyebrow">THE BLOG</span><h2>Latest from the blog</h2></div><Link className="text-link" href="/blog">Read the blog <ArrowRight size={16} /></Link></div>
         <div className="post-grid">{posts.map(post => <PostCard key={post._id} post={{ ...post, excerpt: post.excerpt ?? undefined, publishedAt: post.publishedAt ?? undefined, featuredImage: post.featuredImage ?? undefined }} />)}</div>
       </div></section>}
       <section className="closing-cta"><div className="container closing-inner"><div><span className="eyebrow">LET’S PLAN YOUR SAFARI</span><h2>Ready to Plan Your Safari?</h2><p>Tell us what inspires you. We’ll help shape your East African journey.</p></div>
